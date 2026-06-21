@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Las Tres Preguntas · ACP</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p:  #2563eb;
+  --pd: #1d4ed8;
+  --pc: #dbeafe;
+  --pcc:#bfdbfe;
+  --acc:#ea580c;
+  --accb:#fff7ed;
+  --sf: #f8faff;
+  --sc: #eff6ff;
+  --os: #1e3a8a;
+  --ov: #1e40af;
+  --oline:#93c5fd;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Roboto',sans-serif;background:var(--sf);color:#1a1b26;min-height:100vh}
+
+.screen{display:none}
+.screen.active{display:block}
+
+/* WELCOME */
+#sw{background:linear-gradient(145deg,#1e3a8a,#2563eb);min-height:100vh;display:none;
+  flex-direction:column;justify-content:center;align-items:center;
+  padding:40px 28px;text-align:center;color:#fff}
+#sw.active{display:flex}
+.w-eye{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:14px}
+.w-title{font-family:'Google Sans Display',sans-serif;font-size:36px;font-weight:700;line-height:1.15;margin-bottom:16px}
+.w-sub{font-size:16px;opacity:.85;line-height:1.6;max-width:300px;margin:0 auto 36px}
+.w-q{font-size:13px;font-style:italic;opacity:.6;margin-top:28px;line-height:1.7}
+
+/* TOP BAR */
+.tbar{background:var(--p);color:#fff;padding:16px 20px 14px;position:sticky;top:0;z-index:10}
+.tbar-eye{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.tbar-title{font-family:'Google Sans Display',sans-serif;font-size:20px;font-weight:700}
+.prog-wrap{margin-top:10px;background:rgba(255,255,255,.25);border-radius:99px;height:4px;overflow:hidden}
+.prog-fill{height:100%;background:#fff;border-radius:99px;transition:width .4s}
+
+/* CONTENT */
+.cnt{padding:24px 20px 48px}
+.s-num{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--p);margin-bottom:6px}
+.s-title{font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px;color:#1a1b26}
+.s-sub{font-size:15px;color:#44465a;line-height:1.55;margin-bottom:20px}
+
+/* QUOTE */
+.qcard{border-radius:16px;padding:18px 20px;margin-bottom:20px;position:relative}
+.qcard.blue{background:var(--pc)}
+.qcard.orange{background:var(--accb)}
+.qmark{font-family:Georgia,serif;font-size:52px;line-height:.5;opacity:.2;position:absolute;top:10px;left:14px}
+.qcard.blue .qmark{color:var(--p)}
+.qcard.orange .qmark{color:var(--acc)}
+.qtext{font-family:'Google Sans',sans-serif;font-size:15px;font-style:italic;line-height:1.6;padding:14px 0 0 6px}
+.qcard.blue .qtext{color:var(--pd)}
+.qcard.orange .qtext{color:#9a3412}
+.qsrc{font-size:12px;opacity:.75;margin-top:6px;font-weight:500}
+.qcard.blue .qsrc{color:var(--p)}
+.qcard.orange .qsrc{color:var(--acc)}
+
+/* INST */
+.inst{background:var(--sc);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ov);margin-bottom:18px;line-height:1.5;border-left:3px solid var(--p)}
+
+/* FUENTES CARDS */
+.fuentes-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.fuente-card{background:#fff;border:2px solid var(--pcc);border-radius:16px;padding:18px 16px;
+  cursor:pointer;transition:border-color .15s,background .15s,transform .12s;user-select:none}
+.fuente-card:active{transform:scale(.98)}
+.fuente-card.selected{border-color:var(--p);background:var(--sc)}
+.fuente-card.locked{pointer-events:none}
+.fuente-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.fuente-num{width:36px;height:36px;border-radius:50%;background:var(--pc);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Google Sans',sans-serif;font-weight:700;font-size:16px;color:var(--pd);flex-shrink:0}
+.fuente-card.selected .fuente-num{background:var(--p);color:#fff}
+.fuente-titulo{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;color:#1a1b26}
+.fuente-desc{font-size:14px;color:#44465a;line-height:1.5}
+.fuente-ejemplos{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.fuente-chip{background:var(--sc);color:var(--pd);font-size:12px;font-weight:500;
+  padding:4px 10px;border-radius:99px;border:1px solid var(--pcc)}
+.fuente-card.selected .fuente-chip{background:var(--pc);border-color:var(--p)}
+.fuente-justif{margin-top:12px;display:none}
+.fuente-card.selected .fuente-justif{display:block}
+textarea{width:100%;border:2px solid var(--pcc);border-radius:10px;padding:12px 14px;
+  font-family:'Roboto',sans-serif;font-size:14px;color:#1a1b26;background:var(--sf);
+  resize:none;outline:none;transition:border-color .2s;line-height:1.5}
+textarea:focus{border-color:var(--p)}
+.char-c{font-size:11px;color:#44465a;text-align:right;margin-top:3px}
+
+/* TF FILOSOFICO */
+.tf-block{background:#fff;border-radius:16px;padding:18px 16px;margin-bottom:14px;
+  border:1.5px solid var(--pcc);box-shadow:0 1px 4px rgba(37,99,235,.08)}
+.tf-prop{font-size:15px;color:#1a1b26;line-height:1.5;margin-bottom:14px;font-weight:500}
+.tf-btns{display:flex;gap:10px;margin-bottom:0}
+.tf-btn{flex:1;padding:12px;border:2px solid var(--pcc);border-radius:12px;
+  font-family:'Google Sans',sans-serif;font-size:15px;font-weight:700;
+  cursor:pointer;transition:all .15s;background:#fff;color:#1a1b26}
+.tf-btn:active{transform:scale(.97)}
+.tf-btn.v{border-color:var(--p);background:var(--sc);color:var(--pd)}
+.tf-btn.f{border-color:#dc2626;background:#fee2e2;color:#b91c1c}
+.tf-btn.correct{border-color:var(--p);background:#d1fae5;color:#065f46}
+.tf-btn.wrong{border-color:#dc2626;background:#fee2e2;color:#b91c1c}
+.tf-btn.locked{pointer-events:none;opacity:.6}
+.tf-fb{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:10px;
+  line-height:1.5;display:none}
+.tf-fb.show{display:block}
+.tf-fb.ok{background:#d1fae5;color:#065f46}
+.tf-fb.nok{background:#fee2e2;color:#b91c1c}
+
+/* SÍSIFO SLIDER */
+.sisif-block{background:#fff;border-radius:16px;padding:20px 16px;margin-bottom:16px;
+  border:2px solid #fed7aa;box-shadow:0 1px 4px rgba(234,88,12,.1)}
+.sisif-title{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;color:#9a3412;margin-bottom:6px}
+.sisif-sub{font-size:13px;color:#78350f;margin-bottom:14px;line-height:1.4}
+.slider-row{display:flex;align-items:center;gap:10px}
+input[type=range]{flex:1;-webkit-appearance:none;height:6px;border-radius:99px;
+  background:linear-gradient(to right,#bbf7d0,#fef3c7,#fecaca);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;
+  border-radius:50%;background:var(--acc);cursor:pointer;box-shadow:0 2px 6px rgba(234,88,12,.3)}
+.sl-val{font-family:'Google Sans',sans-serif;font-size:18px;font-weight:700;
+  color:var(--acc);min-width:42px;text-align:right}
+.sl-ends{display:flex;justify-content:space-between;font-size:11px;color:#44465a;margin-top:3px}
+.sisif-response{margin-top:14px;display:none}
+.sisif-response.show{display:block}
+.sisif-q{font-size:14px;font-weight:600;color:#9a3412;margin-bottom:8px}
+.sisif-opts{display:flex;flex-direction:column;gap:8px}
+.sisif-opt{background:var(--accb);border:2px solid #fed7aa;border-radius:10px;
+  padding:10px 14px;cursor:pointer;font-size:14px;color:#9a3412;line-height:1.4;
+  transition:border-color .15s,background .15s}
+.sisif-opt:active{transform:scale(.98)}
+.sisif-opt.sel{border-color:var(--acc);background:#ffedd5}
+.sisif-opt.locked{pointer-events:none}
+.sisif-fb{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:10px;
+  background:#ffedd5;color:#9a3412;line-height:1.5;display:none}
+.sisif-fb.show{display:block}
+
+/* MAPA DE SENTIDO */
+.mapa-block{background:#fff;border-radius:16px;padding:18px 16px;margin-bottom:16px;
+  border:1.5px solid var(--pcc)}
+.mapa-field{margin-bottom:14px}
+.mapa-label{font-family:'Google Sans',sans-serif;font-size:14px;font-weight:600;
+  color:var(--pd);margin-bottom:6px}
+.mapa-hint{font-size:12px;color:#44465a;margin-bottom:6px;font-style:italic}
+
+/* TARJETA SENTIDO */
+.sentido-card{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;
+  border-radius:20px;padding:24px 20px;margin-bottom:20px;box-shadow:0 4px 16px rgba(37,99,235,.3)}
+.sc-logo{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:16px}
+.sc-title{font-family:'Google Sans Display',sans-serif;font-size:22px;font-weight:700;margin-bottom:20px}
+.sc-section{margin-bottom:16px}
+.sc-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:.7;margin-bottom:4px}
+.sc-value{font-family:'Google Sans',sans-serif;font-size:15px;line-height:1.5;
+  background:rgba(255,255,255,.12);border-radius:8px;padding:10px 12px}
+.sc-div{border:none;border-top:1px solid rgba(255,255,255,.2);margin:14px 0}
+.sc-fuente{display:inline-block;padding:6px 14px;border-radius:99px;
+  background:rgba(255,255,255,.15);font-size:13px;font-weight:600;margin-top:4px}
+.sc-foot{font-size:12px;opacity:.6;text-align:center}
+
+/* CAMUS CONTRAST */
+.camus-box{background:linear-gradient(135deg,#431407,#9a3412);color:#fff;
+  border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.camus-box .qtext{color:#fed7aa}
+.camus-box .qsrc{color:#fb923c;opacity:1}
+.camus-box .qmark{color:#fb923c;opacity:.3}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:16px;border:none;border-radius:99px;
+  font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:transform .1s,opacity .2s;text-align:center;margin-top:10px}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--p);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.3)}
+.btn-t{background:var(--pc);color:var(--pd)}
+.btn-g{background:#f0f0fa;color:#44465a;margin-top:8px}
+.btn:disabled{opacity:.4;pointer-events:none}
+.div{border:none;border-top:1px solid #e4e4f0;margin:20px 0}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="sw" class="screen active">
+  <div class="w-eye">ACP · Módulo 3 · Propósito</div>
+  <div class="w-title">¿De dónde viene tu sentido?</div>
+  <div class="w-sub">Frankl descubrió en los campos de concentración que el sentido no se encuentra — se construye. Aquí lo construyes tú.</div>
+  <button class="btn" style="background:#fff;color:var(--p);font-size:17px;padding:18px;width:100%;max-width:320px" onclick="go('s1')">Comenzar →</button>
+  <div class="w-q">«Al hombre se le puede arrebatar todo salvo una cosa:<br>la última de las libertades humanas,<br>la elección de la propia actitud.»<br>— Viktor Frankl</div>
+</div>
+
+<!-- PANTALLA 1: FUENTES DE SENTIDO -->
+<div id="s1" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 1 de 4</div>
+    <div class="tbar-title">Las tres fuentes</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:25%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-num">Frankl · El hombre en busca de sentido</div>
+    <div class="s-title">¿Cuál te sostiene hoy?</div>
+
+    <div class="qcard blue">
+      <div class="qmark">"</div>
+      <div class="qtext">El sentido no se inventa — se descubre. Está ahí, esperando que lo encontremos. Y puede encontrarse de tres maneras distintas.</div>
+      <div class="qsrc">— Viktor Frankl, El hombre en busca de sentido</div>
+    </div>
+
+    <div class="inst">Selecciona la fuente que más te sostiene <strong>esta semana</strong> como docente. No la que debería sostenerte — la que realmente lo hace. Luego explica por qué.</div>
+
+    <div class="fuentes-grid" id="fuentes-list"></div>
+
+    <button class="btn btn-p" id="btn-f1" onclick="go('s2')" disabled>Continuar →</button>
+  </div>
+</div>
+
+<!-- PANTALLA 2: TF FILOSÓFICO -->
+<div id="s2" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 2 de 4</div>
+    <div class="tbar-title">Verdadero o falso filosófico</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:50%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-num">Frankl · Sartre · Camus</div>
+    <div class="s-title">Seis proposiciones trampa</div>
+    <div class="s-sub">Muchas ideas populares sobre el sentido son filosóficamente incorrectas. ¿Cuáles detectas?</div>
+
+    <div id="tf-list"></div>
+
+    <button class="btn btn-p" id="btn-tf" onclick="go('s3')" disabled>Ver el síndrome de Sísifo →</button>
+  </div>
+</div>
+
+<!-- PANTALLA 3: SÍSIFO + CAMUS -->
+<div id="s3" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 3 de 4</div>
+    <div class="tbar-title">El síndrome de Sísifo</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:75%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-num">Camus · El mito de Sísifo</div>
+    <div class="s-title">¿Qué tan repetitivo sientes tu trabajo?</div>
+
+    <div class="camus-box">
+      <div class="qmark" style="color:#fb923c">"</div>
+      <div class="qtext">La lucha misma hacia las cimas basta para llenar un corazón humano. Hay que imaginar a Sísifo feliz.</div>
+      <div class="qsrc">— Albert Camus, El mito de Sísifo (párrafo final)</div>
+    </div>
+
+    <div class="sisif-block">
+      <div class="sisif-title">Calibra tu semana docente</div>
+      <div class="sisif-sub">¿Qué tan repetitivo se siente tu trabajo esta semana? Sin juzgar la respuesta — solo calibrar honestamente.</div>
+      <div class="slider-row">
+        <input type="range" min="0" max="100" value="50" id="sl-sisif" oninput="updateSisif(this.value)">
+        <div class="sl-val" id="sv-sisif">50</div>
+      </div>
+      <div class="sl-ends"><span>🟢 Muy variado</span><span>🔴 Muy repetitivo</span></div>
+      <div class="sisif-response" id="sisif-resp"></div>
+    </div>
+
+    <div id="sisif-next-wrap" style="display:none">
+      <button class="btn btn-p" onclick="go('s4')">Construir mi mapa de sentido →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PANTALLA 4: MAPA DE SENTIDO -->
+<div id="s4" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 4 de 4</div>
+    <div class="tbar-title">Mapa de sentido</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:100%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-num">Frankl · Las tres fuentes</div>
+    <div class="s-title">Tu sentido en tres frases</div>
+    <div class="s-sub">Tres campos, tres respuestas honestas. Juntos forman tu tarjeta de sentido.</div>
+
+    <div class="mapa-block">
+      <div class="mapa-field">
+        <div class="mapa-label">Lo que hago</div>
+        <div class="mapa-hint">¿Qué producís o enseñás específicamente? No el cargo — el acto concreto.</div>
+        <textarea id="tx-hace" rows="2" maxlength="180" placeholder="ej. Enseño a leer críticamente textos científicos a estudiantes que nunca lo habían hecho antes..." oninput="updateMapa()"></textarea>
+        <div class="char-c"><span id="cnt-hace">0</span>/180</div>
+      </div>
+      <div class="mapa-field">
+        <div class="mapa-label">A quién le cambia</div>
+        <div class="mapa-hint">Una persona concreta, no "mis alumnos en general". Alguien real.</div>
+        <textarea id="tx-quien" rows="2" maxlength="180" placeholder="ej. A Daniela, que llegó creyendo que no servía para estudiar y este semestre escribió su primer análisis..." oninput="updateMapa()"></textarea>
+        <div class="char-c"><span id="cnt-quien">0</span>/180</div>
+      </div>
+      <div class="mapa-field">
+        <div class="mapa-label">Por qué lo hago yo y no otro</div>
+        <div class="mapa-hint">¿Qué traes tú específicamente que no es reemplazable por alguien más?</div>
+        <textarea id="tx-porq" rows="2" maxlength="180" placeholder="ej. Porque entiendo lo que es no encajar en el sistema escolar y eso me hace escuchar diferente..." oninput="updateMapa()"></textarea>
+        <div class="char-c"><span id="cnt-porq">0</span>/180</div>
+      </div>
+    </div>
+
+    <button class="btn btn-p" id="btn-mapa" onclick="go('s5')" disabled>Generar mi tarjeta de sentido</button>
+  </div>
+</div>
+
+<!-- PANTALLA 5: TARJETA FINAL -->
+<div id="s5" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">ACP · Módulo 3</div>
+    <div class="tbar-title">Tu tarjeta de sentido</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:100%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-sub" style="margin-bottom:16px">Fotografía esto o compártela con tu testigo.</div>
+
+    <div class="sentido-card" id="tarjeta-sentido">
+      <div class="sc-logo">ACP · Autonomía, Carácter y Propósito</div>
+      <div class="sc-title">Mi mapa de sentido</div>
+      <div class="sc-section">
+        <div class="sc-label">Lo que hago</div>
+        <div class="sc-value" id="cf-hace">—</div>
+      </div>
+      <div class="sc-section">
+        <div class="sc-label">A quién le cambia</div>
+        <div class="sc-value" id="cf-quien">—</div>
+      </div>
+      <div class="sc-section">
+        <div class="sc-label">Por qué lo hago yo y no otro</div>
+        <div class="sc-value" id="cf-porq">—</div>
+      </div>
+      <div class="sc-div"></div>
+      <div class="sc-section">
+        <div class="sc-label">Mi fuente de sentido esta semana</div>
+        <div id="cf-fuente" class="sc-fuente">—</div>
+      </div>
+      <div class="sc-section" id="cf-camus-wrap" style="display:none">
+        <div class="sc-label">Síndrome de Sísifo</div>
+        <div class="sc-value" id="cf-camus">—</div>
+      </div>
+      <div class="sc-div"></div>
+      <div class="sc-foot" id="cf-fecha"></div>
+    </div>
+
+    <button class="btn btn-p" onclick="window.print()">Imprimir / guardar PDF</button>
+    <button class="btn btn-g" onclick="resetAll()">Nueva sesión</button>
+  </div>
+</div>
+
+<script>
+// ─── FUENTES DE SENTIDO ────────────────────────────────────────
+const FUENTES = [
+  {
+    id: 'creacion',
+    num: '1',
+    titulo: 'Valores de creación',
+    desc: 'El sentido viene de lo que produces, enseñas o construyes. Del acto de dar al mundo algo que no existía antes de ti.',
+    ejemplos: ['Preparar una clase', 'Diseñar un proyecto', 'Ver a un alumno entender'],
+    justifPlaceholder: 'ej. Esta semana tiene sentido porque estoy diseñando una unidad nueva que...'
+  },
+  {
+    id: 'experiencia',
+    num: '2',
+    titulo: 'Valores de experiencia',
+    desc: 'El sentido viene de lo que amas, admiras o encuentras bello en el trabajo. De la conexión con alguien en su irrepetibilidad.',
+    ejemplos: ['Conexión con un alumno', 'Un momento de aula', 'La materia en sí misma'],
+    justifPlaceholder: 'ej. Lo que me sostiene es el momento cuando el grupo debate de verdad y...'
+  },
+  {
+    id: 'actitud',
+    num: '3',
+    titulo: 'Valores de actitud',
+    desc: 'El sentido viene de cómo te enfrentas a lo que no puedes cambiar. La postura ante el sufrimiento inevitable.',
+    ejemplos: ['Sostener el compromiso a pesar de...', 'Elegir continuar cuando...', 'Encontrar paz en la dificultad'],
+    justifPlaceholder: 'ej. Esta semana el sentido está en sostenerme aunque el contexto esté difícil porque...'
+  }
+];
+
+let fuenteSelId = null;
+let tfDone = {};
+let sisifVal = 50;
+let sisifRespondido = false;
+
+// ─── TF PROPOSICIONES ─────────────────────────────────────────
+const TF_ITEMS = [
+  {
+    prop: 'El sentido de la vida se encuentra — no se crea.',
+    correcta: 'V',
+    fb_v: '✓ Correcto según Frankl. Para él el sentido está ahí, objetivo, esperando ser descubierto. Es la diferencia clave con Sartre, quien dice que el sentido se crea desde la nada.',
+    fb_f: '✗ Para Frankl el sentido se descubre, no se inventa. Es Sartre quien dice que el sentido se crea. La distinción es importante: Frankl ve el sentido como objetivo; Sartre, como construido.'
+  },
+  {
+    prop: 'El sufrimiento tiene sentido en sí mismo.',
+    correcta: 'F',
+    fb_v: '✗ Cuidado con esta trampa. Para Frankl, el sufrimiento en sí mismo NO tiene sentido. Lo que puede tener sentido es la actitud que elegimos ante el sufrimiento inevitable. Sufrir no redime — elegir cómo sufrir, sí.',
+    fb_f: '✓ Exacto. Frankl es explícito: el sufrimiento no tiene valor en sí. Si puede evitarse, debe evitarse. El sentido aparece solo cuando el sufrimiento es inevitable y elegimos la actitud con que lo enfrentamos.'
+  },
+  {
+    prop: 'El vacío existencial es señal de que algo está mal con la persona.',
+    correcta: 'F',
+    fb_v: '✗ Frankl diría lo contrario. El vacío existencial —sentirse sin sentido— no es patología, es la condición humana moderna. Es la señal de que la persona está buscando algo genuino, no contentándose con distracciones.',
+    fb_f: '✓ Correcto. El vacío existencial es para Frankl una señal de salud relativa: indica que la persona no se conforma con respuestas superficiales. El problema no es quien lo siente — es quien nunca lo ha sentido.'
+  },
+  {
+    prop: 'Para Camus, vivir en el absurdo sin resolverlo es cobardía.',
+    correcta: 'F',
+    fb_v: '✗ Es exactamente al revés. Para Camus, el salto filosófico (refugiarse en la fe o en una ideología para escapar del absurdo) es la cobardía. Vivir en la tensión del absurdo sin resolverla es la rebelión auténtica.',
+    fb_f: '✓ Correcto. Camus llama "suicidio filosófico" a la escapatoria mediante la fe o el sistema. La valentía es sostener la tensión entre el deseo humano de sentido y el silencio del mundo. Hay que imaginar a Sísifo feliz.'
+  },
+  {
+    prop: 'Quien tiene un "para qué" puede soportar cualquier "cómo".',
+    correcta: 'V',
+    fb_v: '✓ Esta es una de las proposiciones centrales de Frankl, que atribuye a Nietzsche. Observó que quienes sobrevivían los campos no eran necesariamente los más fuertes físicamente, sino los que tenían una razón para seguir.',
+    fb_f: '✗ Esta es precisamente la tesis de Frankl, tomada de Nietzsche. La voluntad de sentido es más poderosa que las circunstancias. No es optimismo — es lo que Frankl observó directamente en los campos de concentración.'
+  },
+  {
+    prop: 'El bienestar organizacional moderno y la logoterapia de Frankl apuntan al mismo objetivo.',
+    correcta: 'F',
+    fb_v: '✗ Frankl sería muy crítico del bienestar organizacional moderno. La logoterapia busca que la persona descubra un sentido genuino y único; el "bienestar corporativo" frecuentemente ofrece satisfacción superficial para evitar el conflicto existencial real.',
+    fb_f: '✓ Exacto. Frankl distinguía entre placer/satisfacción y sentido. El bienestar organizacional suele operar en el primer nivel. La logoterapia va al segundo: ¿para qué existes tú, específicamente, en este trabajo?'
+  }
+];
+
+// ─── SÍSIFO RESPUESTAS ────────────────────────────────────────
+const SISIF_BAJO = {
+  texto: 'Tu trabajo se siente variado y con sentido renovado. Camus diría que estás empujando la roca con conciencia — eligiendo el impulso en cada ciclo. El reto es sostenerlo cuando el ciclo se vuelva pesado.',
+  pregunta: null
+};
+
+const SISIF_ALTO = {
+  texto: 'Sientes el peso de la repetición. Camus no te pediría que finjas alegría — te pediría que te preguntes algo.',
+  pregunta: '¿Puedes elegir estar en paz con eso?',
+  opciones: [
+    { text: 'Sí, puedo elegir la actitud aunque el trabajo sea repetitivo.', fb: 'Eso es exactamente la rebelión camusiana. No resignación — elección consciente frente a lo que no cambia. «Hay que imaginar a Sísifo feliz.»' },
+    { text: 'No, necesito que algo cambie para poder encontrar sentido aquí.', fb: 'Frankl estaría de acuerdo: si el sufrimiento es evitable, hay que cambiarlo. La pregunta es si el cambio depende de ti (Epicteto) o si estás ante algo genuinamente inevitable (Camus).' },
+    { text: 'No sé. Estoy entre las dos.', fb: 'La zona gris es el lugar más honesto. Camus vivía ahí. No hay respuesta correcta — hay una pregunta que vale la pena seguir haciendo.' }
+  ]
+};
+
+// ─── BUILD FUENTES ────────────────────────────────────────────
+function buildFuentes() {
+  const list = document.getElementById('fuentes-list');
+  list.innerHTML = '';
+  FUENTES.forEach(f => {
+    const card = document.createElement('div');
+    card.className = 'fuente-card';
+    card.id = 'fc-' + f.id;
+    card.innerHTML = `
+      <div class="fuente-header">
+        <div class="fuente-num" id="fn-${f.id}">${f.num}</div>
+        <div>
+          <div class="fuente-titulo">${f.titulo}</div>
+        </div>
+      </div>
+      <div class="fuente-desc">${f.desc}</div>
+      <div class="fuente-ejemplos">
+        ${f.ejemplos.map(e => `<span class="fuente-chip">${e}</span>`).join('')}
+      </div>
+      <div class="fuente-justif">
+        <textarea id="tj-${f.id}" rows="2" maxlength="200" placeholder="${f.justifPlaceholder}" oninput="checkFuente()"></textarea>
+        <div class="char-c"><span id="cj-${f.id}">0</span>/200</div>
+      </div>`;
+    card.onclick = () => selectFuente(f.id);
+    list.appendChild(card);
+  });
+}
+
+function selectFuente(id) {
+  fuenteSelId = id;
+  FUENTES.forEach(f => {
+    const card = document.getElementById('fc-' + f.id);
+    card.classList.toggle('selected', f.id === id);
+  });
+  checkFuente();
+}
+
+function checkFuente() {
+  if (!fuenteSelId) { document.getElementById('btn-f1').disabled = true; return; }
+  const txt = document.getElementById('tj-' + fuenteSelId);
+  if (txt) {
+    document.getElementById('cj-' + fuenteSelId).textContent = txt.value.length;
+  }
+  document.getElementById('btn-f1').disabled = !fuenteSelId || !txt || txt.value.trim().length < 10;
+}
+
+// ─── BUILD TF ─────────────────────────────────────────────────
+function buildTF() {
+  tfDone = {};
+  const list = document.getElementById('tf-list');
+  list.innerHTML = '';
+  TF_ITEMS.forEach((item, i) => {
+    tfDone['q' + i] = false;
+    const block = document.createElement('div');
+    block.className = 'tf-block';
+    block.innerHTML = `
+      <div class="tf-prop">${item.prop}</div>
+      <div class="tf-btns">
+        <button class="tf-btn" id="tbV-${i}" onclick="respTF(${i},'V')">✓ Verdadero</button>
+        <button class="tf-btn" id="tbF-${i}" onclick="respTF(${i},'F')">✗ Falso</button>
+      </div>
+      <div class="tf-fb" id="tfb-${i}"></div>`;
+    list.appendChild(block);
+  });
+}
+
+function respTF(i, resp) {
+  if (tfDone['q' + i]) return;
+  tfDone['q' + i] = true;
+  const item = TF_ITEMS[i];
+  const correct = resp === item.correcta;
+  const btnV = document.getElementById('tbV-' + i);
+  const btnF = document.getElementById('tbF-' + i);
+  const fb   = document.getElementById('tfb-' + i);
+
+  btnV.classList.add('locked');
+  btnF.classList.add('locked');
+
+  if (resp === 'V') {
+    btnV.classList.add(correct ? 'correct' : 'wrong');
+    if (!correct) btnF.classList.add('correct');
+  } else {
+    btnF.classList.add(correct ? 'correct' : 'wrong');
+    if (!correct) btnV.classList.add('correct');
+  }
+
+  fb.textContent = correct ? item.fb_v : item.fb_f;
+  fb.className = 'tf-fb show ' + (correct ? 'ok' : 'nok');
+
+  checkTFDone();
+}
+
+function checkTFDone() {
+  const allDone = Object.values(tfDone).every(Boolean);
+  document.getElementById('btn-tf').disabled = !allDone;
+}
+
+// ─── SÍSIFO ───────────────────────────────────────────────────
+let sisifOptDone = false;
+
+function updateSisif(val) {
+  sisifVal = parseInt(val);
+  document.getElementById('sv-sisif').textContent = val;
+  const resp = document.getElementById('sisif-resp');
+  const nextWrap = document.getElementById('sisif-next-wrap');
+
+  if (sisifVal >= 60) {
+    // Zona alta — mostrar pregunta de Camus
+    resp.className = 'sisif-response show';
+    if (!sisifOptDone) {
+      resp.innerHTML = `
+        <div class="sisif-q">Camus te pregunta: ${SISIF_ALTO.pregunta}</div>
+        <div class="sisif-opts">
+          ${SISIF_ALTO.opciones.map((o,i) => `
+            <div class="sisif-opt" id="sopt-${i}" onclick="selSisif(${i})">${o.text}</div>
+          `).join('')}
+        </div>
+        <div class="sisif-fb" id="sisif-fb"></div>`;
+    }
+    nextWrap.style.display = sisifOptDone ? 'block' : 'none';
+  } else {
+    // Zona baja — respuesta directa
+    resp.className = 'sisif-response show';
+    resp.innerHTML = `<div style="font-size:14px;color:#1e40af;line-height:1.55;padding:10px 12px;background:var(--sc);border-radius:10px;border-left:3px solid var(--p)">${SISIF_BAJO.texto}</div>`;
+    nextWrap.style.display = 'block';
+  }
+}
+
+function selSisif(idx) {
+  if (sisifOptDone) return;
+  sisifOptDone = true;
+  document.querySelectorAll('.sisif-opt').forEach((o,i) => {
+    o.classList.add('locked');
+    if (i === idx) o.classList.add('sel');
+  });
+  const fb = document.getElementById('sisif-fb');
+  fb.textContent = SISIF_ALTO.opciones[idx].fb;
+  fb.className = 'sisif-fb show';
+  document.getElementById('sisif-next-wrap').style.display = 'block';
+}
+
+// ─── MAPA ─────────────────────────────────────────────────────
+function updateMapa() {
+  const hace  = document.getElementById('tx-hace').value.trim();
+  const quien = document.getElementById('tx-quien').value.trim();
+  const porq  = document.getElementById('tx-porq').value.trim();
+  document.getElementById('cnt-hace').textContent  = hace.length;
+  document.getElementById('cnt-quien').textContent = quien.length;
+  document.getElementById('cnt-porq').textContent  = porq.length;
+  document.getElementById('btn-mapa').disabled = hace.length < 10 || quien.length < 10 || porq.length < 10;
+}
+
+// ─── TARJETA FINAL ────────────────────────────────────────────
+function buildTarjeta() {
+  document.getElementById('cf-hace').textContent  = document.getElementById('tx-hace').value.trim();
+  document.getElementById('cf-quien').textContent = document.getElementById('tx-quien').value.trim();
+  document.getElementById('cf-porq').textContent  = document.getElementById('tx-porq').value.trim();
+
+  const fuente = FUENTES.find(f => f.id === fuenteSelId);
+  document.getElementById('cf-fuente').textContent = fuente ? fuente.titulo : '—';
+
+  // Sísifo si aplica
+  if (sisifVal >= 60) {
+    document.getElementById('cf-camus-wrap').style.display = 'block';
+    document.getElementById('cf-camus').textContent =
+      `Nivel de repetición: ${sisifVal}/100. ${SISIF_ALTO.texto}`;
+  }
+
+  const now = new Date();
+  document.getElementById('cf-fecha').textContent =
+    `ACP Presencial · ${now.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}`;
+}
+
+// ─── NAVEGACIÓN ───────────────────────────────────────────────
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (id === 's2') buildTF();
+  if (id === 's5') buildTarjeta();
+}
+
+function resetAll() {
+  fuenteSelId = null;
+  tfDone = {};
+  sisifVal = 50;
+  sisifOptDone = false;
+  ['tx-hace','tx-quien','tx-porq'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  buildFuentes();
+  go('sw');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────
+buildFuentes();
+</script>
+</body>
+</html>

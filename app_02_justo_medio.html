@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>El Justo Medio · ACP</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p:  #059669;
+  --pd: #047857;
+  --pc: #d1fae5;
+  --pcc:#a7f3d0;
+  --sf: #f0fdf9;
+  --sc: #ecfdf5;
+  --sch:#d1fae5;
+  --os: #064e3b;
+  --ov: #065f46;
+  --oline:#6ee7b7;
+  --warn:#b45309;
+  --warnb:#fef3c7;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Roboto',sans-serif;background:var(--sf);color:#1a1b26;min-height:100vh}
+
+.screen{display:none}
+.screen.active{display:block}
+
+/* WELCOME */
+#sw{background:var(--p);min-height:100vh;display:none;flex-direction:column;
+  justify-content:center;align-items:center;padding:40px 28px;text-align:center;color:#fff}
+#sw.active{display:flex}
+.w-eye{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:14px}
+.w-title{font-family:'Google Sans Display',sans-serif;font-size:36px;font-weight:700;line-height:1.15;margin-bottom:16px}
+.w-sub{font-size:16px;opacity:.85;line-height:1.6;max-width:300px;margin:0 auto 36px}
+.w-q{font-size:13px;font-style:italic;opacity:.6;margin-top:28px;line-height:1.6}
+
+/* TOP BAR */
+.tbar{background:var(--p);color:#fff;padding:16px 20px 14px;position:sticky;top:0;z-index:10}
+.tbar-eye{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.tbar-title{font-family:'Google Sans Display',sans-serif;font-size:20px;font-weight:700}
+.prog-wrap{margin-top:10px;background:rgba(255,255,255,.25);border-radius:99px;height:4px;overflow:hidden}
+.prog-fill{height:100%;background:#fff;border-radius:99px;transition:width .4s}
+
+/* CONTENT */
+.cnt{padding:24px 20px 48px}
+.s-num{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--p);margin-bottom:6px}
+.s-title{font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px;color:#1a1b26}
+.s-sub{font-size:15px;color:#44465a;line-height:1.55;margin-bottom:20px}
+
+/* QUOTE CARD */
+.qcard{background:var(--pc);border-radius:16px;padding:18px 20px;margin-bottom:20px;position:relative}
+.qmark{font-family:Georgia,serif;font-size:52px;line-height:.5;color:var(--p);opacity:.25;position:absolute;top:10px;left:14px}
+.qtext{font-family:'Google Sans',sans-serif;font-size:15px;font-style:italic;line-height:1.6;color:var(--pd);padding:14px 0 0 6px}
+.qsrc{font-size:12px;color:var(--p);opacity:.8;margin-top:6px;font-weight:500}
+
+/* INST */
+.inst{background:var(--sc);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ov);margin-bottom:18px;line-height:1.5;border-left:3px solid var(--p)}
+
+/* VIRTUD SLIDERS */
+.virtud-block{background:#fff;border-radius:16px;padding:18px 16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(5,150,105,.1);border:1.5px solid var(--pcc)}
+.virtud-name{font-family:'Google Sans',sans-serif;font-size:15px;font-weight:700;color:#1a1b26;margin-bottom:4px}
+.virtud-desc{font-size:12px;color:#44465a;margin-bottom:12px;line-height:1.4}
+.spectrum-labels{display:flex;justify-content:space-between;font-size:11px;font-weight:600;margin-bottom:6px}
+.spec-l{color:#b91c1c}
+.spec-r{color:#1d4ed8}
+.slider-row{display:flex;align-items:center;gap:10px}
+input[type=range]{
+  flex:1;-webkit-appearance:none;height:6px;border-radius:99px;
+  background:linear-gradient(to right,#fca5a5,#d1fae5,#bfdbfe);outline:none
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
+  background:var(--p);cursor:pointer;box-shadow:0 2px 6px rgba(5,150,105,.35)
+}
+.slider-badge{
+  font-family:'Google Sans',sans-serif;font-size:13px;font-weight:700;
+  min-width:80px;text-align:center;padding:4px 8px;border-radius:99px;
+  background:var(--sc);color:var(--pd);transition:background .2s,color .2s
+}
+
+/* RADAR CANVAS */
+.radar-wrap{background:#fff;border-radius:20px;padding:20px;margin-bottom:20px;
+  box-shadow:0 2px 8px rgba(5,150,105,.12);border:1.5px solid var(--pcc);text-align:center}
+.radar-title{font-family:'Google Sans',sans-serif;font-size:15px;font-weight:700;color:#1a1b26;margin-bottom:12px}
+#radarCanvas{width:100%;max-width:300px;height:300px}
+
+/* DIAGNÓSTICO */
+.diag-hero{background:var(--p);color:#fff;border-radius:24px;padding:24px 20px;text-align:center;margin-bottom:20px;box-shadow:0 4px 16px rgba(5,150,105,.25)}
+.diag-big{font-family:'Google Sans Display',sans-serif;font-size:60px;font-weight:700;line-height:1}
+.diag-label{font-size:14px;opacity:.85;margin:6px 0 14px}
+.diag-text{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:500;line-height:1.5;
+  background:rgba(255,255,255,.15);border-radius:14px;padding:14px 16px}
+
+/* VIRTUD RESULTS */
+.vr-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.vr-label{font-size:13px;font-weight:500;min-width:130px;color:#44465a}
+.vr-track{flex:1;height:8px;border-radius:99px;background:#d1fae5;overflow:hidden}
+.vr-fill{height:100%;border-radius:99px;background:var(--p);transition:width .7s cubic-bezier(.4,0,.2,1)}
+.vr-val{font-family:'Google Sans',sans-serif;font-weight:700;font-size:13px;min-width:28px;text-align:right;color:var(--p)}
+
+/* DILEMA */
+.dilema-card{background:#fff;border-radius:16px;padding:20px;margin-bottom:16px;
+  border:2px solid var(--pcc);box-shadow:0 1px 4px rgba(5,150,105,.1)}
+.dilema-title{font-family:'Google Sans',sans-serif;font-size:15px;font-weight:700;color:#1a1b26;margin-bottom:8px}
+.dilema-scenario{font-size:14px;color:#44465a;line-height:1.55;margin-bottom:16px;
+  background:var(--sc);padding:12px 14px;border-radius:10px;border-left:3px solid var(--p)}
+.dilema-options{display:flex;flex-direction:column;gap:10px}
+.dil-opt{background:var(--sf);border:2px solid var(--oline);border-radius:12px;
+  padding:12px 14px;cursor:pointer;font-size:14px;color:#1a1b26;line-height:1.4;
+  transition:border-color .15s,background .15s}
+.dil-opt:active{transform:scale(.98)}
+.dil-opt.selected{border-color:var(--p);background:var(--sc)}
+.dil-opt.correct{border-color:var(--p);background:#d1fae5}
+.dil-opt.wrong{border-color:#dc2626;background:#fee2e2}
+.dil-feedback{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:10px;
+  background:var(--sc);color:var(--pd);line-height:1.5;display:none}
+.dil-feedback.show{display:block}
+
+/* COMPROMISO */
+.comp-wrap{margin-bottom:24px}
+.comp-label{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:600;margin-bottom:8px;color:#1a1b26}
+textarea{
+  width:100%;border:2px solid #d1fae5;border-radius:12px;padding:14px 16px;
+  font-family:'Roboto',sans-serif;font-size:15px;color:#1a1b26;background:#fff;
+  resize:none;outline:none;transition:border-color .2s;line-height:1.55
+}
+textarea:focus{border-color:var(--p)}
+.char-c{font-size:12px;color:#44465a;text-align:right;margin-top:4px}
+
+/* CARTA */
+.carta{background:#fff;border:2px solid var(--pcc);border-radius:20px;padding:24px 20px;
+  margin-bottom:20px;box-shadow:0 2px 8px rgba(5,150,105,.1)}
+.carta-logo{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--p);opacity:.6;margin-bottom:16px}
+.carta-title{font-family:'Google Sans Display',sans-serif;font-size:20px;font-weight:700;color:var(--pd);margin-bottom:16px}
+.carta-sec{margin-bottom:14px}
+.carta-sec-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#44465a;margin-bottom:4px}
+.carta-sec-val{font-family:'Google Sans',sans-serif;font-size:15px;color:#1a1b26;line-height:1.5;
+  padding:10px 12px;background:var(--sc);border-radius:8px}
+.carta-div{border:none;border-top:1px solid var(--pcc);margin:16px 0}
+.carta-foot{font-size:12px;color:#44465a;text-align:center}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:16px;border:none;border-radius:99px;
+  font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:transform .1s,opacity .2s;text-align:center;margin-top:10px}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--p);color:#fff;box-shadow:0 2px 8px rgba(5,150,105,.3)}
+.btn-t{background:var(--pc);color:var(--pd)}
+.btn-g{background:#f0f0fa;color:#44465a;margin-top:8px}
+.btn:disabled{opacity:.4;pointer-events:none}
+.div{border:none;border-top:1px solid #e4e4f0;margin:20px 0}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="sw" class="screen active">
+  <div class="w-eye">ACP · Módulo 2 · Carácter</div>
+  <div class="w-title">¿Dónde está tu justo medio?</div>
+  <div class="w-sub">Calibra cinco ejes de virtud docente y descubre dónde estás entre el exceso y el defecto.</div>
+  <button class="btn" style="background:#fff;color:var(--p);font-size:17px;padding:18px;width:100%;max-width:320px" onclick="go('s1')">Comenzar →</button>
+  <div class="w-q">«La virtud es el punto medio entre dos vicios,<br>uno por exceso y otro por defecto.»<br>— Aristóteles, Ética a Nicómaco II.6</div>
+</div>
+
+<!-- PANTALLA 1: SLIDERS -->
+<div id="s1" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 1 de 3</div>
+    <div class="tbar-title">Los cinco ejes de virtud</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:33%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-num">Aristóteles · Ética a Nicómaco II.6</div>
+    <div class="s-title">Tu perfil de virtud docente</div>
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">La virtud no es un estado fijo: es una disposición adquirida por la práctica. El justo medio no es la mediocridad — es la excelencia del que ha aprendido a calibrar.</div>
+      <div class="qsrc">— Adaptación de Ética a Nicómaco II.6–9</div>
+    </div>
+
+    <div class="inst">Mueve cada slider hacia donde te ubicas <strong>honestamente</strong> esta semana. No dónde quisieras estar — dónde estás.</div>
+
+    <div id="virtudes-list"></div>
+
+    <button class="btn btn-p" onclick="go('s2')">Ver mi perfil aristotélico →</button>
+  </div>
+</div>
+
+<!-- PANTALLA 2: RADAR + DILEMA -->
+<div id="s2" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 2 de 3</div>
+    <div class="tbar-title">Tu perfil y un dilema real</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:66%"></div></div>
+  </div>
+  <div class="cnt">
+    <div id="diag-hero-wrap"></div>
+
+    <div class="radar-wrap">
+      <div class="radar-title">Perfil de virtud — radio de equilibrio</div>
+      <canvas id="radarCanvas" width="300" height="300"></canvas>
+    </div>
+
+    <div id="bars-wrap" style="margin-bottom:24px"></div>
+
+    <hr class="div">
+
+    <div class="s-num">Phronesis · Prudencia práctica</div>
+    <div class="s-title" style="font-size:20px">Un dilema para tu juicio</div>
+    <div class="s-sub">No hay respuesta correcta en el sentido de una regla — hay la respuesta que tu phronesis puede defender.</div>
+
+    <div id="dilema-wrap"></div>
+
+    <button class="btn btn-p" id="btn-step3" onclick="go('s3')" disabled>Ver mi compromiso →</button>
+    <button class="btn btn-t" onclick="go('s1')">← Recalibrar sliders</button>
+  </div>
+</div>
+
+<!-- PANTALLA 3: COMPROMISO -->
+<div id="s3" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 3 de 3</div>
+    <div class="tbar-title">Tu compromiso de carácter</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:100%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-num">Aristóteles · Ética a Nicómaco II.1</div>
+    <div class="s-title">Lo que vas a practicar</div>
+    <div class="s-sub">El hábito no se decide — se entrena. Esta semana tienes una sola práctica concreta.</div>
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">Nos hacemos justos practicando actos justos, valientes practicando actos de valentía, y así en todo lo demás.</div>
+      <div class="qsrc">— Aristóteles, Ética a Nicómaco II.1</div>
+    </div>
+
+    <div class="comp-wrap">
+      <div class="comp-label">El eje donde más me desvío del justo medio es...</div>
+      <textarea id="tx-eje" rows="2" maxlength="150" placeholder="ej. Firmeza — tiendo al exceso, me vuelvo inflexible cuando el grupo no responde..." oninput="updateComp()"></textarea>
+      <div class="char-c"><span id="cnt-eje">0</span>/150</div>
+    </div>
+
+    <div class="comp-wrap">
+      <div class="comp-label">Esta semana voy a practicar concretamente...</div>
+      <textarea id="tx-prac" rows="3" maxlength="200" placeholder="ej. Cuando un alumno cuestione mi criterio, escuchar completo antes de responder — sin justificarme de inmediato..." oninput="updateComp()"></textarea>
+      <div class="char-c"><span id="cnt-prac">0</span>/200</div>
+    </div>
+
+    <button class="btn btn-p" id="btn-carta" onclick="go('s4')" disabled>Generar mi carta de carácter</button>
+  </div>
+</div>
+
+<!-- PANTALLA 4: CARTA FINAL -->
+<div id="s4" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">ACP · Módulo 2</div>
+    <div class="tbar-title">Tu carta de carácter</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:100%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-sub" style="margin-bottom:16px">Fotografía esto o enséñalo a tu testigo.</div>
+    <div class="carta" id="carta-final">
+      <div class="carta-logo">ACP · Autonomía, Carácter y Propósito</div>
+      <div class="carta-title">Mi carta de carácter</div>
+      <div class="carta-sec">
+        <div class="carta-sec-label">Mi perfil aristotélico</div>
+        <div id="cf-perfil" class="carta-sec-val">—</div>
+      </div>
+      <div class="carta-sec">
+        <div class="carta-sec-label">Eje de mayor desviación</div>
+        <div id="cf-eje" class="carta-sec-val">—</div>
+      </div>
+      <div class="carta-sec">
+        <div class="carta-sec-label">Mi práctica esta semana</div>
+        <div id="cf-prac" class="carta-sec-val">—</div>
+      </div>
+      <div class="carta-div"></div>
+      <div id="cf-mini-bars" style="margin-bottom:12px"></div>
+      <div class="carta-div"></div>
+      <div class="carta-foot" id="cf-fecha"></div>
+    </div>
+    <button class="btn btn-p" onclick="window.print()">Imprimir / guardar PDF</button>
+    <button class="btn btn-g" onclick="resetAll()">Nueva sesión</button>
+  </div>
+</div>
+
+<script>
+// ─── DATOS DE VIRTUDES ─────────────────────────────────────────
+const VIRTUDES = [
+  {
+    id: 'firmeza',
+    name: 'Firmeza en el criterio',
+    desc: 'Sostener tu evaluación y tus reglas frente a la presión del alumno o del padre.',
+    extremoL: 'Exceso · Rigidez inflexible',
+    extremoR: 'Defecto · Condescendencia',
+    medio: 'Justicia con criterio',
+    pregunta: '¿Cómo respondes cuando cuestionan tu calificación?'
+  },
+  {
+    id: 'presencia',
+    name: 'Presencia con el alumno',
+    desc: 'Atención real a lo que el alumno expresa, más allá del contenido académico.',
+    extremoL: 'Exceso · Sobreinvolucro emocional',
+    extremoR: 'Defecto · Distancia fría',
+    medio: 'Cercanía justa',
+    pregunta: '¿Cómo equilibras cercanía y límite profesional?'
+  },
+  {
+    id: 'exigencia',
+    name: 'Exigencia académica',
+    desc: 'Nivel de reto intelectual y esfuerzo que pides al grupo.',
+    extremoL: 'Exceso · Perfeccionismo paralizante',
+    extremoR: 'Defecto · Baja expectativa',
+    medio: 'Reto calibrado',
+    pregunta: '¿Cuánto exiges y cuánto cedes en el proceso?'
+  },
+  {
+    id: 'directividad',
+    name: 'Directividad en el aula',
+    desc: 'Cuánto diriges tú vs. cuánto construyen los alumnos.',
+    extremoL: 'Exceso · Control total',
+    extremoR: 'Defecto · Dejar hacer sin guía',
+    medio: 'Conducción activa',
+    pregunta: '¿Quién decide qué en tu clase?'
+  },
+  {
+    id: 'adaptacion',
+    name: 'Adaptación al fracaso pedagógico',
+    desc: 'Cómo cambias cuando una estrategia no funciona con el grupo.',
+    extremoL: 'Exceso · Cambia todo sin sostener nada',
+    extremoR: 'Defecto · Repite lo que no funciona',
+    medio: 'Persistencia reflexiva',
+    pregunta: '¿Cuándo insistes y cuándo ajustas?'
+  }
+];
+
+// El valor del slider va de 0 (extremo izquierdo = exceso) a 100 (extremo derecho = defecto)
+// El justo medio es el centro: 50. Cuanto más lejos de 50, más desviado.
+const state = {};
+VIRTUDES.forEach(v => { state[v.id] = 50; });
+
+// ─── DILEMAS ──────────────────────────────────────────────────
+const DILEMAS = [
+  {
+    scenario: 'Un alumno sobresaliente entrega un trabajo excelente con evidencia clara de plagio parcial. Si lo repruebas, afecta su beca. Si lo pasas con advertencia, el grupo lo sabrá.',
+    opciones: [
+      { text: 'Reprobar con la nota completa en el expediente. El criterio no negocia.', tipo: 'exceso', fb: 'Aristotélicamente correcto en el principio, pero phronesis pregunta: ¿la consecuencia es proporcional al acto y al contexto real? La valentía no es rigidez.' },
+      { text: 'Cero en ese trabajo, pero con posibilidad de recuperación con condiciones claras.', tipo: 'medio', fb: 'Esto es phronesis en acción: firmeza con el criterio, proporcionalidad con la consecuencia, apertura al crecimiento. El justo medio no es blando — es justo.' },
+      { text: 'Pasar con advertencia verbal para no perjudicar la beca.', tipo: 'defecto', fb: 'La condescendencia que evita el conflicto no protege al alumno — lo priva de una consecuencia que podría formarlo. Aristóteles llamaría a esto falta de valentía moral.' },
+    ],
+    correcta: 1
+  },
+  {
+    scenario: 'Tu grupo tiene bajo rendimiento. Tu coordinador sugiere "bajar el nivel para que pasen". Tú crees que el problema es metodológico, no de estándar.',
+    opciones: [
+      { text: 'Seguir la indicación. El coordinador tiene más contexto institucional.', tipo: 'defecto', fb: 'Obediencia sin juicio no es virtud — es abandono de la phronesis. Aristóteles diría que el prudente no delega su criterio cuando tiene razones fundadas.' },
+      { text: 'Rechazar la sugerencia directamente y documentar tu desacuerdo.', tipo: 'medio', fb: 'Sostener el criterio con evidencia y por la vía institucional correcta es exactamente lo que la prudencia práctica exige. No es rebeldía — es integridad con método.' },
+      { text: 'Bajar el nivel en silencio sin decir nada para evitar conflicto.', tipo: 'defecto', fb: 'Esto es doble problema: fallas al alumno y fallas a la institución. La virtud requiere que el conflicto legítimo se nombre, no que se evite.' },
+    ],
+    correcta: 1
+  },
+  {
+    scenario: 'Un alumno te comparte que está atravesando una crisis personal severa. Te pide prórroga para el parcial. Ya diste prórrogas antes y el grupo lo sabe.',
+    opciones: [
+      { text: 'No dar prórroga. La regla es igual para todos.', tipo: 'exceso', fb: 'La igualdad formal no siempre es equidad real. Aristóteles distingue justicia general de justicia particular — la segunda atiende la diferencia de circunstancias.' },
+      { text: 'Dar prórroga con condiciones claras y sin comunicarlo al grupo como excepción.', tipo: 'medio', fb: 'Esto es el justo medio: equidad sin romper la cohesión del grupo, firmeza en el criterio global, presencia real con el alumno particular.' },
+      { text: 'Dar prórroga y explicar al grupo que fue por una situación especial.', tipo: 'exceso-otro', fb: 'La transparencia tiene límites en la privacidad del alumno. Explicar genera presión sobre quienes no quieren exponer sus crisis para obtener el mismo trato.' },
+    ],
+    correcta: 1
+  }
+];
+
+let dilemaSel = null;
+let dilemaCurrent = null;
+let dilemaDone = false;
+
+// ─── BUILD VIRTUDES ───────────────────────────────────────────
+function buildVirtudes() {
+  const list = document.getElementById('virtudes-list');
+  list.innerHTML = '';
+  VIRTUDES.forEach(v => {
+    const block = document.createElement('div');
+    block.className = 'virtud-block';
+    block.innerHTML = `
+      <div class="virtud-name">${v.name}</div>
+      <div class="virtud-desc">${v.desc} <em style="color:var(--p)">${v.pregunta}</em></div>
+      <div class="spectrum-labels">
+        <span class="spec-l">← ${v.extremoL}</span>
+        <span class="spec-r">${v.extremoR} →</span>
+      </div>
+      <div class="slider-row">
+        <input type="range" min="0" max="100" value="${state[v.id]}"
+          id="sl-${v.id}" oninput="updateSlider('${v.id}', this.value)">
+        <div class="slider-badge" id="badge-${v.id}">${getLabel(state[v.id])}</div>
+      </div>
+    `;
+    list.appendChild(block);
+  });
+}
+
+function getLabel(val) {
+  val = parseInt(val);
+  if (val <= 20) return '⚠️ Exceso';
+  if (val <= 38) return 'Tendencia al exceso';
+  if (val <= 62) return '✓ Justo medio';
+  if (val <= 80) return 'Tendencia al defecto';
+  return '⚠️ Defecto';
+}
+
+function getColor(val) {
+  val = parseInt(val);
+  const dist = Math.abs(val - 50);
+  if (dist <= 12) return 'var(--p)';
+  if (dist <= 25) return '#ca8a04';
+  return '#dc2626';
+}
+
+function updateSlider(id, val) {
+  state[id] = parseInt(val);
+  const badge = document.getElementById('badge-' + id);
+  badge.textContent = getLabel(val);
+  badge.style.color = getColor(val);
+}
+
+// ─── BUILD RESULTS ────────────────────────────────────────────
+function buildResults() {
+  // Calcular equilibrio: 100 - distancia al centro (50) normalizada
+  const scores = {};
+  let totalDist = 0;
+  VIRTUDES.forEach(v => {
+    const dist = Math.abs(state[v.id] - 50);
+    const eq = Math.round((1 - dist / 50) * 100);
+    scores[v.id] = Math.max(0, eq);
+    totalDist += dist;
+  });
+  const avgEquil = Math.round(Object.values(scores).reduce((a,b) => a+b, 0) / 5);
+
+  // Diagnóstico
+  let nivel, diagText;
+  if (avgEquil >= 80) {
+    nivel = 'Perfil aristotélico sólido';
+    diagText = 'Tu calibración muestra una disposición estable hacia el justo medio en la mayoría de los ejes. Aristóteles llamaría a esto hexis consolidada. El reto ahora es sostenerla bajo presión real.';
+  } else if (avgEquil >= 60) {
+    nivel = 'En proceso de calibración';
+    diagText = 'Tienes conciencia de los extremos, pero algunos ejes te jalan hacia el exceso o el defecto. Eso es normal — la virtud se forma con práctica deliberada, no con buenas intenciones.';
+  } else {
+    nivel = 'Desequilibrio significativo';
+    diagText = 'Hay ejes donde te alejas considerablemente del justo medio. No es un juicio moral — es información. Aristóteles diría que el primer acto de phronesis es reconocer la distancia.';
+  }
+
+  // Hero
+  document.getElementById('diag-hero-wrap').innerHTML = `
+    <div class="diag-hero">
+      <div style="font-size:13px;opacity:.8;margin-bottom:4px;font-weight:600">Índice de equilibrio aristotélico</div>
+      <div class="diag-big">${avgEquil}%</div>
+      <div class="diag-label">${nivel}</div>
+      <div class="diag-text">${diagText}</div>
+    </div>`;
+
+  // Barras
+  const barsHTML = VIRTUDES.map(v => `
+    <div class="vr-row">
+      <div class="vr-label">${v.name}</div>
+      <div class="vr-track"><div class="vr-fill" style="width:${scores[v.id]}%;background:${scores[v.id]>=70?'var(--p)':scores[v.id]>=50?'#ca8a04':'#dc2626'}"></div></div>
+      <div class="vr-val" style="color:${scores[v.id]>=70?'var(--p)':scores[v.id]>=50?'#ca8a04':'#dc2626'}">${scores[v.id]}%</div>
+    </div>`).join('');
+  document.getElementById('bars-wrap').innerHTML = barsHTML;
+
+  // Radar
+  drawRadar(scores);
+
+  // Guardar para carta
+  window._scores = scores;
+  window._avgEquil = avgEquil;
+  window._nivel = nivel;
+
+  // Dilema
+  buildDilema();
+}
+
+// ─── RADAR CANVAS ─────────────────────────────────────────────
+function drawRadar(scores) {
+  const canvas = document.getElementById('radarCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2;
+  const R = Math.min(W,H) * 0.38;
+  const N = VIRTUDES.length;
+  const vals = VIRTUDES.map(v => (scores[v.id] || 0) / 100);
+  const labels = ['Firmeza','Presencia','Exigencia','Directividad','Adaptación'];
+  const angles = VIRTUDES.map((_,i) => (Math.PI * 2 * i / N) - Math.PI/2);
+
+  ctx.clearRect(0,0,W,H);
+
+  // Telaraña
+  [0.25,0.5,0.75,1].forEach(r => {
+    ctx.beginPath();
+    angles.forEach((a,i) => {
+      const x = cx + Math.cos(a)*R*r, y = cy + Math.sin(a)*R*r;
+      i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = '#d1fae5';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Ejes
+  angles.forEach(a => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a)*R, cy + Math.sin(a)*R);
+    ctx.strokeStyle = '#6ee7b7';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Polígono de datos
+  ctx.beginPath();
+  angles.forEach((a,i) => {
+    const x = cx + Math.cos(a)*R*vals[i], y = cy + Math.sin(a)*R*vals[i];
+    i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(5,150,105,.2)';
+  ctx.fill();
+  ctx.strokeStyle = '#059669';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Puntos
+  angles.forEach((a,i) => {
+    const x = cx + Math.cos(a)*R*vals[i], y = cy + Math.sin(a)*R*vals[i];
+    ctx.beginPath();
+    ctx.arc(x,y,5,0,Math.PI*2);
+    ctx.fillStyle = '#059669';
+    ctx.fill();
+  });
+
+  // Labels
+  ctx.font = '11px Roboto, sans-serif';
+  ctx.fillStyle = '#065f46';
+  ctx.textAlign = 'center';
+  angles.forEach((a,i) => {
+    const lr = 1.18;
+    const x = cx + Math.cos(a)*R*lr, y = cy + Math.sin(a)*R*lr + 4;
+    ctx.fillText(labels[i], x, y);
+  });
+}
+
+// ─── DILEMA ───────────────────────────────────────────────────
+function buildDilema() {
+  // Elegir dilema según el eje con mayor desviación
+  let maxDist = 0, maxIdx = 0;
+  VIRTUDES.forEach((v,i) => {
+    const d = Math.abs(state[v.id] - 50);
+    if (d > maxDist) { maxDist = d; maxIdx = i; }
+  });
+  const dIdx = maxIdx % DILEMAS.length;
+  dilemaCurrent = DILEMAS[dIdx];
+  dilemaDone = false;
+  dilemaSel = null;
+
+  const wrap = document.getElementById('dilema-wrap');
+  wrap.innerHTML = `
+    <div class="dilema-card">
+      <div class="dilema-title">Situación · Phronesis en acción</div>
+      <div class="dilema-scenario">${dilemaCurrent.scenario}</div>
+      <div class="dilema-options" id="dil-opts">
+        ${dilemaCurrent.opciones.map((o,i) => `
+          <div class="dil-opt" id="dopt-${i}" onclick="selectDilema(${i})">${o.text}</div>
+        `).join('')}
+      </div>
+      <div class="dil-feedback" id="dil-fb"></div>
+    </div>`;
+}
+
+function selectDilema(idx) {
+  if (dilemaDone) return;
+  dilemaDone = true;
+  dilemaSel = idx;
+  const opts = document.querySelectorAll('.dil-opt');
+  opts.forEach((o,i) => {
+    o.onclick = null;
+    if (i === dilemaCurrent.correcta) o.classList.add('correct');
+    else if (i === idx && idx !== dilemaCurrent.correcta) o.classList.add('wrong');
+  });
+  const fb = document.getElementById('dil-fb');
+  fb.textContent = dilemaCurrent.opciones[idx].fb;
+  fb.classList.add('show');
+  document.getElementById('btn-step3').disabled = false;
+}
+
+// ─── COMPROMISO ───────────────────────────────────────────────
+function updateComp() {
+  const eje = document.getElementById('tx-eje').value.trim();
+  const prac = document.getElementById('tx-prac').value.trim();
+  document.getElementById('cnt-eje').textContent = eje.length;
+  document.getElementById('cnt-prac').textContent = prac.length;
+  document.getElementById('btn-carta').disabled = eje.length < 10 || prac.length < 15;
+}
+
+// ─── CARTA ────────────────────────────────────────────────────
+function buildCarta() {
+  const scores = window._scores || {};
+  const avg = window._avgEquil || 0;
+  const nivel = window._nivel || '';
+
+  // Perfil: eje más equilibrado
+  const mejorId = VIRTUDES.reduce((best, v) => scores[v.id] > (scores[best]||0) ? v.id : best, VIRTUDES[0].id);
+  const peorId  = VIRTUDES.reduce((worst,v) => scores[v.id] < (scores[worst]||100) ? v.id : worst, VIRTUDES[0].id);
+  const mejor = VIRTUDES.find(v => v.id === mejorId);
+  const peor  = VIRTUDES.find(v => v.id === peorId);
+
+  document.getElementById('cf-perfil').textContent =
+    `${nivel} — Equilibrio promedio: ${avg}%. Mayor fortaleza: ${mejor.name}. Mayor área de trabajo: ${peor.name}.`;
+  document.getElementById('cf-eje').textContent = document.getElementById('tx-eje').value.trim();
+  document.getElementById('cf-prac').textContent = document.getElementById('tx-prac').value.trim();
+
+  // Mini bars
+  const miniBars = VIRTUDES.map(v => `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+      <div style="font-size:12px;min-width:100px;color:#44465a">${v.name}</div>
+      <div style="flex:1;height:6px;border-radius:99px;background:#d1fae5;overflow:hidden">
+        <div style="width:${scores[v.id]}%;height:100%;background:${scores[v.id]>=70?'#059669':scores[v.id]>=50?'#ca8a04':'#dc2626'};border-radius:99px"></div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:${scores[v.id]>=70?'#059669':'#dc2626'};min-width:28px;text-align:right">${scores[v.id]}%</div>
+    </div>`).join('');
+  document.getElementById('cf-mini-bars').innerHTML = miniBars;
+
+  const now = new Date();
+  document.getElementById('cf-fecha').textContent =
+    `ACP Presencial · ${now.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}`;
+}
+
+// ─── NAVEGACIÓN ───────────────────────────────────────────────
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (id === 's2') buildResults();
+  if (id === 's4') buildCarta();
+}
+
+function resetAll() {
+  VIRTUDES.forEach(v => { state[v.id] = 50; });
+  dilemaDone = false; dilemaSel = null;
+  document.getElementById('tx-eje').value = '';
+  document.getElementById('tx-prac').value = '';
+  go('sw');
+}
+
+// ─── INIT ─────────────────────────────────────────────────────
+buildVirtudes();
+</script>
+</body>
+</html>

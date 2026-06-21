@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Dicotomía del Control · ACP</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p:  #3c4db7;
+  --pc: #dde1ff;
+  --sf: #fafaff;
+  --sc: #f0f0fa;
+  --sch:#e4e4f0;
+  --os: #1a1b26;
+  --ov: #44465a;
+  --oline:#c5c6d8;
+  --gn:  #1b5e20; --gnb: #e8f5e9; --gnbr: #4caf50;
+  --rd:  #b71c1c; --rdb: #ffebee; --rdbr: #ef5350;
+  --or:  #e65100; --orb: #fff3e0; --orbr: #ffa726;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Roboto',sans-serif;background:var(--sf);color:var(--os);min-height:100vh}
+
+/* SCREENS */
+.screen{display:none}
+.screen.active{display:block}
+
+/* WELCOME */
+#sw{background:var(--p);min-height:100vh;display:none;flex-direction:column;justify-content:center;align-items:center;padding:40px 28px;text-align:center;color:#fff}
+#sw.active{display:flex}
+.w-eye{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:14px}
+.w-title{font-family:'Google Sans Display',sans-serif;font-size:38px;font-weight:700;line-height:1.15;margin-bottom:18px}
+.w-sub{font-size:16px;opacity:.85;line-height:1.6;max-width:300px;margin:0 auto 36px}
+.w-q{font-size:13px;font-style:italic;opacity:.6;margin-top:28px;line-height:1.6}
+
+/* TOP BAR */
+.tbar{background:var(--p);color:#fff;padding:16px 20px 14px;position:sticky;top:0;z-index:10}
+.tbar-eye{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.tbar-title{font-family:'Google Sans Display',sans-serif;font-size:20px;font-weight:700}
+.prog-wrap{margin-top:10px;background:rgba(255,255,255,.25);border-radius:99px;height:4px;overflow:hidden}
+.prog-fill{height:100%;background:#fff;border-radius:99px;transition:width .4s}
+
+/* CONTENT */
+.cnt{padding:24px 20px 48px}
+.s-num{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--p);margin-bottom:6px}
+.s-title{font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.s-sub{font-size:15px;color:var(--ov);line-height:1.55;margin-bottom:20px}
+
+/* LEGEND */
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.leg-chip{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;cursor:default}
+.leg-chip.unsel{background:var(--sch);color:var(--ov)}
+.leg-chip.mine  {background:var(--gnb);color:var(--gn)}
+.leg-chip.notmine{background:var(--rdb);color:var(--rd)}
+.leg-chip.grey  {background:var(--orb);color:var(--or)}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+
+/* COUNTER */
+.counter{font-size:14px;color:var(--ov);margin-bottom:16px;font-weight:500}
+.counter span{font-weight:700;color:var(--p)}
+
+/* ACTION CARDS */
+.actions-list{display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.act-card{
+  background:#fff;border:2px solid var(--oline);border-radius:16px;
+  padding:14px 16px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:12px;
+  transition:transform .12s,border-color .15s,background .15s;
+  user-select:none;
+}
+.act-card:active{transform:scale(.98)}
+.act-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.act-text{font-size:15px;line-height:1.45;font-weight:500;flex:1}
+.act-badge{
+  font-size:11px;font-weight:700;letter-spacing:.5px;
+  padding:3px 9px;border-radius:99px;flex-shrink:0;
+  margin-top:2px;opacity:0;transition:opacity .2s;white-space:nowrap;
+}
+
+/* ESTADOS */
+.act-card.mine   {background:var(--gnb);border-color:var(--gnbr)}
+.act-card.notmine{background:var(--rdb);border-color:var(--rdbr)}
+.act-card.grey   {background:var(--orb);border-color:var(--orbr)}
+.act-card.mine    .act-badge{background:var(--gnb);color:var(--gn);opacity:1}
+.act-card.notmine .act-badge{background:var(--rdb);color:var(--rd);opacity:1}
+.act-card.grey    .act-badge{background:var(--orb);color:var(--or);opacity:1}
+.act-card.mine    .act-text{color:var(--gn)}
+.act-card.notmine .act-text{color:var(--rd)}
+.act-card.grey    .act-text{color:var(--or)}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:16px;border:none;border-radius:99px;
+  font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:transform .1s,opacity .2s;text-align:center;margin-top:10px}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--p);color:#fff;box-shadow:0 2px 8px rgba(60,77,183,.3)}
+.btn-t{background:var(--pc);color:var(--p)}
+.btn-g{background:var(--sch);color:var(--ov);margin-top:8px}
+.btn:disabled{opacity:.4;pointer-events:none}
+
+/* RESULTADOS */
+.res-hero{background:var(--p);color:#fff;border-radius:24px;padding:28px 24px;text-align:center;margin-bottom:20px;box-shadow:0 4px 16px rgba(60,77,183,.25)}
+.res-big{font-family:'Google Sans Display',sans-serif;font-size:72px;font-weight:700;line-height:1}
+.res-label{font-size:15px;opacity:.85;margin:6px 0 16px}
+.res-diag{font-family:'Google Sans',sans-serif;font-size:17px;font-weight:500;line-height:1.5;
+  background:rgba(255,255,255,.15);border-radius:14px;padding:14px 16px}
+
+/* BARS */
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bar-lbl{font-size:13px;font-weight:500;min-width:116px;color:var(--ov)}
+.bar-track{flex:1;height:8px;border-radius:99px;background:var(--oline);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.bar-pct{font-family:'Google Sans',sans-serif;font-weight:700;font-size:13px;min-width:34px;text-align:right}
+
+/* CONSEJOS */
+.consejos-section{margin-top:24px}
+.consejos-title{font-family:'Google Sans',sans-serif;font-size:17px;font-weight:700;margin-bottom:14px;color:var(--os)}
+.consejo-card{background:#fff;border-radius:16px;padding:16px 18px;margin-bottom:12px;
+  border-left:4px solid var(--p);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.consejo-icon{font-size:20px;margin-bottom:6px}
+.consejo-text{font-size:14px;color:var(--ov);line-height:1.55}
+.consejo-text strong{color:var(--os)}
+
+/* DIVIDER */
+.div{border:none;border-top:1px solid var(--oline);margin:20px 0}
+
+/* QUOTE */
+.qcard{background:var(--pc);border-radius:16px;padding:18px 20px;margin-bottom:20px;position:relative}
+.qmark{font-family:Georgia,serif;font-size:52px;line-height:.5;color:var(--p);opacity:.25;position:absolute;top:10px;left:14px}
+.qtext{font-family:'Google Sans',sans-serif;font-size:15px;font-style:italic;line-height:1.6;color:var(--p);padding:14px 0 0 6px}
+.qsrc{font-size:12px;color:var(--p);opacity:.7;margin-top:6px;font-weight:500}
+
+/* INSTRUCTION PILL */
+.inst{background:var(--sc);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--ov);margin-bottom:18px;line-height:1.5;border-left:3px solid var(--p)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="sw" class="screen active">
+  <div class="w-eye">ACP · Módulo 1 · Autonomía</div>
+  <div class="w-title">¿En qué gastas tu energía?</div>
+  <div class="w-sub">Clasifica 20 acciones de tu semana y descubre cuánta energía va a donde no tienes control real.</div>
+  <button class="btn" style="background:#fff;color:var(--p);font-size:17px;padding:18px;width:100%;max-width:320px" onclick="go('s1')">Comenzar →</button>
+  <div class="w-q">«Algunas cosas dependen de nosotros y otras no.»<br>— Epicteto, Enchiridión I</div>
+</div>
+
+<!-- PANTALLA 1: CLASIFICAR -->
+<div id="s1" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 1 de 2</div>
+    <div class="tbar-title">Clasifica tus acciones</div>
+    <div class="prog-wrap"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-num">Epicteto · Enchiridión I–III</div>
+    <div class="s-title">Tu semana como docente</div>
+
+    <div class="qcard">
+      <div class="qmark">"</div>
+      <div class="qtext">Si tratas como propio lo que es ajeno, serás obstaculizado y te angustiarás.</div>
+      <div class="qsrc">— Epicteto, Enchiridión II</div>
+    </div>
+
+    <div class="inst">Toca cada acción para clasificarla. Cada toque avanza al siguiente estado: <b>Verde</b> = depende de mí · <b>Rojo</b> = no depende de mí · <b>Naranja</b> = zona gris → sin color = deshacer.</div>
+
+    <div class="legend">
+      <div class="leg-chip mine"><div class="dot" style="background:var(--gnbr)"></div>Depende de mí</div>
+      <div class="leg-chip notmine"><div class="dot" style="background:var(--rdbr)"></div>No depende de mí</div>
+      <div class="leg-chip grey"><div class="dot" style="background:var(--orbr)"></div>Zona gris</div>
+    </div>
+
+    <div class="counter">Clasificadas: <span id="cnt">0</span> / 20</div>
+
+    <div class="actions-list" id="actions"></div>
+
+    <button class="btn btn-p" id="btn-result" disabled onclick="go('s2')">Ver mi diagnóstico estoico →</button>
+    <button class="btn btn-g" onclick="resetAll()">Empezar de nuevo</button>
+  </div>
+</div>
+
+<!-- PANTALLA 2: RESULTADOS -->
+<div id="s2" class="screen">
+  <div class="tbar">
+    <div class="tbar-eye">Paso 2 de 2 · Resultados</div>
+    <div class="tbar-title">Tu perfil estoico</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:100%"></div></div>
+  </div>
+  <div class="cnt">
+    <div id="result-body"></div>
+    <hr class="div">
+    <button class="btn btn-t" onclick="go('s1')">← Revisar clasificación</button>
+    <button class="btn btn-g" onclick="resetAll()">Nueva sesión</button>
+  </div>
+</div>
+
+<script>
+const ACTIONS = [
+  {id:'a1',  icon:'📋', text:'Preparar mi clase de mañana con cuidado'},
+  {id:'a2',  icon:'📱', text:'Revisar el grupo de WhatsApp de padres por si hay quejas'},
+  {id:'a3',  icon:'🗣️', text:'Explicar el tema de nuevo al alumno que no entendió'},
+  {id:'a4',  icon:'😤', text:'Pensar en la calificación que me cuestionó un padre'},
+  {id:'a5',  icon:'✏️', text:'Dar retroalimentación escrita en los exámenes'},
+  {id:'a6',  icon:'📅', text:'Preocuparme por el horario que me asignó coordinación'},
+  {id:'a7',  icon:'🧠', text:'Estudiar un tema que no domino bien todavía'},
+  {id:'a8',  icon:'😰', text:'Angustiarme porque un alumno podría reprobar'},
+  {id:'a9',  icon:'💬', text:'Hablar directamente con el alumno que tiene problemas'},
+  {id:'a10', icon:'📊', text:'Calcular cómo quedará mi evaluación docente semestral'},
+  {id:'a11', icon:'🌅', text:'Llegar al salón con buena disposición, pase lo que pase'},
+  {id:'a12', icon:'🏛️', text:'Esperar que la institución cambie su reglamento'},
+  {id:'a13', icon:'📚', text:'Buscar un recurso didáctico nuevo para el tema difícil'},
+  {id:'a14', icon:'🤔', text:'Rumiar la crítica que me hizo un colega en la reunión'},
+  {id:'a15', icon:'🎯', text:'Definir claramente qué espero de mis alumnos esta unidad'},
+  {id:'a16', icon:'👀', text:'Ver si mis colegas también tienen problemas con ese grupo'},
+  {id:'a17', icon:'🤝', text:'Pedir ayuda a otro docente sobre una estrategia que no me funciona'},
+  {id:'a18', icon:'😔', text:'Preocuparme por si los alumnos me valoran o no'},
+  {id:'a19', icon:'⏰', text:'Respetar mis límites de tiempo y desconectarme al salir'},
+  {id:'a20', icon:'🔄', text:'Repetir la misma queja sobre el sistema sin hacer nada distinto'},
+];
+
+// Estado por tarjeta: null → mine → notmine → grey → null
+const CYCLE = [null, 'mine', 'notmine', 'grey'];
+const LABELS = { mine: 'Depende de mí', notmine: 'No depende de mí', grey: 'Zona gris' };
+let state = {};
+
+function initActions() {
+  const list = document.getElementById('actions');
+  list.innerHTML = '';
+  ACTIONS.forEach(a => {
+    state[a.id] = null;
+    const card = document.createElement('div');
+    card.className = 'act-card';
+    card.id = 'card-' + a.id;
+    card.innerHTML = `<div class="act-icon">${a.icon}</div><div class="act-text">${a.text}</div><div class="act-badge" id="badge-${a.id}"></div>`;
+    card.onclick = () => cycleCard(a.id);
+    list.appendChild(card);
+  });
+  updateCounter();
+}
+
+function cycleCard(id) {
+  const cur = CYCLE.indexOf(state[id]);
+  const next = CYCLE[(cur + 1) % CYCLE.length];
+  state[id] = next;
+  const card = document.getElementById('card-' + id);
+  const badge = document.getElementById('badge-' + id);
+  card.className = 'act-card' + (next ? ' ' + next : '');
+  badge.textContent = next ? LABELS[next] : '';
+  updateCounter();
+}
+
+function updateCounter() {
+  const done = Object.values(state).filter(v => v !== null).length;
+  document.getElementById('cnt').textContent = done;
+  const pct = Math.round(done / 20 * 80);
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('btn-result').disabled = done < 15;
+}
+
+function buildResults() {
+  const vals = Object.values(state).filter(v => v !== null);
+  const total = vals.length;
+  const nMine    = vals.filter(v => v === 'mine').length;
+  const nNotmine = vals.filter(v => v === 'notmine').length;
+  const nGrey    = vals.filter(v => v === 'grey').length;
+  const pMine    = Math.round(nMine / total * 100);
+  const pNotmine = Math.round(nNotmine / total * 100);
+  const pGrey    = Math.round(nGrey / total * 100);
+
+  // Diagnóstico
+  let level, heroColor, diagText;
+  if (pMine >= 55) {
+    level = 'Estoico sólido'; heroColor = '#1b5e20';
+    diagText = 'La mayoría de tu energía fluye hacia donde tienes poder real. Estás practicando la prohairesis sin necesariamente saberlo. El trabajo ahora es sostenerlo cuando la presión sube.';
+  } else if (pNotmine >= 40) {
+    level = 'Alta fuga energética'; heroColor = '#b71c1c';
+    diagText = 'Más de un tercio de tus acciones van hacia cosas que no puedes cambiar. Epicteto diría que estás tratando como propias cosas que son ajenas. Hay un trabajo concreto por hacer aquí.';
+  } else if (pGrey >= 35) {
+    level = 'Atrapado en la zona gris'; heroColor = '#e65100';
+    diagText = 'La zona de ambigüedad te está consumiendo energía. No es malo influir donde puedes — el problema es no distinguir cuándo ya cruzaste al territorio que no controlas.';
+  } else {
+    level = 'Balance en construcción'; heroColor = '#37474f';
+    diagText = 'Tienes cierta conciencia de la dicotomía, pero la distribución es dispersa. El ejercicio de hoy es el punto de partida — mira qué patrones ves en tus respuestas.';
+  }
+
+  // Consejos personalizados basados en combinación
+  const consejos = getConsejos(pMine, pNotmine, pGrey);
+
+  // Items clasificados como "no depende" para mostrar
+  const notMineItems = ACTIONS.filter(a => state[a.id] === 'notmine').map(a => a.text);
+  const greyItems    = ACTIONS.filter(a => state[a.id] === 'grey').map(a => a.text);
+
+  let itemsHtml = '';
+  if (notMineItems.length > 0) {
+    itemsHtml += `<div style="margin-bottom:16px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rd);margin-bottom:8px">🔴 Pusiste energía aquí sin poder real</div>
+      ${notMineItems.map(t => `<div style="font-size:14px;color:var(--ov);padding:6px 12px;background:var(--rdb);border-radius:8px;margin-bottom:6px">${t}</div>`).join('')}
+    </div>`;
+  }
+  if (greyItems.length > 0) {
+    itemsHtml += `<div style="margin-bottom:16px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--or);margin-bottom:8px">🟠 Zona gris — influyes algo, no todo</div>
+      ${greyItems.map(t => `<div style="font-size:14px;color:var(--ov);padding:6px 12px;background:var(--orb);border-radius:8px;margin-bottom:6px">${t}</div>`).join('')}
+    </div>`;
+  }
+
+  document.getElementById('result-body').innerHTML = `
+    <div class="res-hero" style="background:${heroColor}">
+      <div style="font-size:13px;opacity:.8;margin-bottom:4px;font-weight:600">${total} acciones clasificadas</div>
+      <div class="res-big">${pNotmine}%</div>
+      <div class="res-label">de tu energía va a lo que no controlas</div>
+      <div class="res-diag">${diagText}</div>
+    </div>
+
+    <div style="margin-bottom:24px">
+      <div class="bar-row">
+        <div class="bar-lbl" style="color:var(--gn)">🟢 Depende de mí</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pMine}%;background:var(--gnbr)"></div></div>
+        <div class="bar-pct" style="color:var(--gn)">${pMine}%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl" style="color:var(--rd)">🔴 No depende de mí</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pNotmine}%;background:var(--rdbr)"></div></div>
+        <div class="bar-pct" style="color:var(--rd)">${pNotmine}%</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lbl" style="color:var(--or)">🟠 Zona gris</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pGrey}%;background:var(--orbr)"></div></div>
+        <div class="bar-pct" style="color:var(--or)">${pGrey}%</div>
+      </div>
+    </div>
+
+    ${itemsHtml}
+
+    <hr class="div">
+
+    <div class="consejos-section">
+      <div class="consejos-title">Consejos para tu semana</div>
+      ${consejos.map(c => `
+        <div class="consejo-card">
+          <div class="consejo-icon">${c.icon}</div>
+          <div class="consejo-text">${c.text}</div>
+        </div>`).join('')}
+    </div>
+  `;
+}
+
+function getConsejos(pMine, pNotmine, pGrey) {
+  const all = [];
+
+  // Siempre
+  all.push({
+    icon: '🎯',
+    text: '<strong>Elige una acción de la columna roja</strong> y practícala diferente esta semana: en vez de rumiarla, formula una sola acción que sí dependa de ti y que esté relacionada con esa situación.'
+  });
+
+  if (pNotmine >= 40) {
+    all.push({
+      icon: '🧘',
+      text: '<strong>Tu gasto energético en lo no controlable es alto.</strong> Epicteto propone una práctica concreta: antes de reaccionar, preguntarte — ¿esto depende de mí o no? Si no, un solo suspiro y pasa al siguiente paso.'
+    });
+    all.push({
+      icon: '📵',
+      text: '<strong>Considera una regla de tiempo para las fuentes de angustia ajena</strong> — grupos de WhatsApp de padres, chismes de pasillo, resultados de evaluaciones externas. Un horario específico para revisarlos, no disponibilidad continua.'
+    });
+  }
+
+  if (pGrey >= 30) {
+    all.push({
+      icon: '⚖️',
+      text: '<strong>Para cada zona gris, hazte esta pregunta:</strong> ¿qué parte concreta sí puedo hacer diferente? Solo esa parte merece tu energía. El resto es Epicteto diciéndote que sueltes.'
+    });
+  }
+
+  if (pMine >= 55) {
+    all.push({
+      icon: '🏛️',
+      text: '<strong>Tu foco estoico es sólido.</strong> El siguiente nivel no es eliminar el rojo — es actuar con serenidad incluso cuando aparece. Marco Aurelio lo llamaba kathêkon: el deber que cumples independientemente del resultado.'
+    });
+  }
+
+  if (pNotmine >= 25 && pNotmine < 40) {
+    all.push({
+      icon: '🔍',
+      text: '<strong>Identifica cuál de las acciones rojas es la que más te cuesta energía</strong> — no la que más veces aparece, sino la que más peso tiene. Esa es tu práctica estoica de esta semana.'
+    });
+  }
+
+  all.push({
+    icon: '✍️',
+    text: '<strong>Escribe una frase antes de dormir esta noche:</strong> "Hoy solté el control de ___ y puse mi energía en ___." Séneca decía que el día no revisado es el día perdido.'
+  });
+
+  return all.slice(0, 4);
+}
+
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (id === 's2') buildResults();
+}
+
+function resetAll() {
+  state = {};
+  initActions();
+  go('sw');
+}
+
+initActions();
+</script>
+</body>
+</html>

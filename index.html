@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ACP · Autonomía, Carácter y Propósito</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ind: #3c4db7;  --indc: #dde1ff;
+  --em:  #059669;  --emc:  #d1fae5;
+  --st:  #2563eb;  --stc:  #dbeafe;
+  --ci:  #7c3aed;  --cic:  #ede9fe;
+  --sf:  #fafaff;
+  --os:  #1a1b26;
+  --ov:  #44465a;
+  --sch: #e4e4f0;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+
+body {
+  font-family:'Roboto',sans-serif;
+  background:var(--sf);
+  color:var(--os);
+  min-height:100vh;
+}
+
+/* HERO */
+.hero {
+  background:linear-gradient(160deg,#1a1b26 0%,#3c4db7 55%,#059669 100%);
+  color:#fff;
+  padding:48px 24px 40px;
+  text-align:center;
+}
+.hero-eye {
+  font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  opacity:.6;margin-bottom:14px;
+}
+.hero-title {
+  font-family:'Google Sans Display',sans-serif;
+  font-size:38px;font-weight:700;line-height:1.1;margin-bottom:8px;
+}
+.hero-title span { opacity:.55; font-size:22px; display:block; margin-top:6px; font-weight:400; }
+.hero-sub {
+  font-size:15px;opacity:.8;line-height:1.6;max-width:320px;margin:14px auto 0;
+}
+
+/* MÓDULOS NAV */
+.modulos-nav {
+  display:flex;
+  overflow-x:auto;
+  gap:0;
+  border-bottom:2px solid var(--sch);
+  background:#fff;
+  position:sticky;top:0;z-index:20;
+  scrollbar-width:none;
+}
+.modulos-nav::-webkit-scrollbar{display:none}
+.mnav-btn {
+  flex:none;
+  padding:14px 20px;
+  font-family:'Google Sans',sans-serif;font-size:13px;font-weight:600;
+  border:none;background:transparent;cursor:pointer;color:var(--ov);
+  border-bottom:3px solid transparent;margin-bottom:-2px;
+  white-space:nowrap;transition:color .15s,border-color .15s;
+}
+.mnav-btn.active-ind{color:var(--ind);border-color:var(--ind)}
+.mnav-btn.active-em {color:var(--em);border-color:var(--em)}
+.mnav-btn.active-st {color:var(--st);border-color:var(--st)}
+.mnav-btn.active-ci {color:var(--ci);border-color:var(--ci)}
+
+/* CONTENT SECTIONS */
+.section { display:none; padding:24px 20px 60px; }
+.section.active { display:block; }
+
+/* MOD HEADER */
+.mod-header {
+  border-radius:20px;padding:24px 20px;color:#fff;margin-bottom:24px;
+}
+.mod-header.ind{background:linear-gradient(135deg,#3c4db7,#6d7ee8)}
+.mod-header.em {background:linear-gradient(135deg,#059669,#34d399)}
+.mod-header.st {background:linear-gradient(135deg,#1d4ed8,#60a5fa)}
+.mod-header.ci {background:linear-gradient(135deg,#5b21b6,#a78bfa)}
+.mod-eye{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.mod-title{font-family:'Google Sans Display',sans-serif;font-size:28px;font-weight:700;margin-bottom:6px}
+.mod-sub{font-size:14px;opacity:.85;line-height:1.5}
+.mod-meta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mod-chip{background:rgba(255,255,255,.18);font-size:12px;font-weight:600;
+  padding:4px 12px;border-radius:99px}
+
+/* FILOSOF CARD */
+.filos-card {
+  background:#fff;border-radius:16px;padding:18px 18px;margin-bottom:14px;
+  border:1.5px solid var(--sch);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.filos-initial {
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Google Sans Display',sans-serif;font-weight:700;font-size:18px;color:#fff;
+}
+.fi-ind{background:var(--ind)}
+.fi-em {background:var(--em)}
+.fi-st {background:var(--st)}
+.fi-ca {background:#ea580c}
+.filos-body{}
+.filos-name{font-family:'Google Sans',sans-serif;font-size:15px;font-weight:700;color:var(--os);margin-bottom:3px}
+.filos-obra{font-size:12px;color:var(--ov);margin-bottom:6px;font-style:italic}
+.filos-cita{font-size:14px;color:var(--ov);line-height:1.55;
+  padding:8px 10px;border-radius:8px}
+.filos-cita.ind{background:var(--indc);color:#1e1e50}
+.filos-cita.em {background:var(--emc);color:#064e3b}
+.filos-cita.st {background:var(--stc);color:#1e3a8a}
+.filos-cita.ca {background:#fff7ed;color:#9a3412}
+
+/* APP CTA */
+.app-cta {
+  border-radius:20px;padding:22px 20px;margin-bottom:14px;color:#fff;
+  display:flex;flex-direction:column;gap:6px;text-decoration:none;
+  transition:transform .12s,box-shadow .12s;
+  box-shadow:0 3px 12px rgba(0,0,0,.15);
+}
+.app-cta:active{transform:scale(.98)}
+.app-cta.ind{background:var(--ind)}
+.app-cta.em {background:var(--em)}
+.app-cta.st {background:var(--st)}
+.app-cta.ci {background:var(--ci)}
+.cta-eye{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;opacity:.75}
+.cta-title{font-family:'Google Sans Display',sans-serif;font-size:22px;font-weight:700}
+.cta-desc{font-size:13px;opacity:.85;line-height:1.5}
+.cta-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.cta-time{font-size:12px;opacity:.75;font-weight:500}
+.cta-arrow{font-size:22px}
+
+/* ACTIVIDAD CARD */
+.act-card{
+  background:#fff;border-radius:16px;padding:18px 16px;margin-bottom:12px;
+  border-left:4px solid var(--sch);box-shadow:0 1px 4px rgba(0,0,0,.06);
+}
+.act-card.ind{border-color:var(--ind)}
+.act-card.em {border-color:var(--em)}
+.act-card.st {border-color:var(--st)}
+.act-card.ci {border-color:var(--ci)}
+.act-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.act-badge{font-size:11px;font-weight:700;letter-spacing:.5px;padding:3px 10px;border-radius:99px}
+.act-badge.ind{background:var(--indc);color:var(--ind)}
+.act-badge.em {background:var(--emc);color:var(--em)}
+.act-badge.st {background:var(--stc);color:var(--st)}
+.act-badge.ci {background:var(--cic);color:var(--ci)}
+.act-time{font-size:12px;color:var(--ov)}
+.act-title{font-family:'Google Sans',sans-serif;font-size:15px;font-weight:700;color:var(--os);margin-bottom:4px}
+.act-desc{font-size:13px;color:var(--ov);line-height:1.5}
+
+/* TIMELINE */
+.timeline{margin-bottom:24px}
+.tl-item{display:flex;gap:14px;margin-bottom:0}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:36px;flex-shrink:0}
+.tl-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.tl-dot.ind{background:var(--ind)}
+.tl-dot.em {background:var(--em)}
+.tl-dot.st {background:var(--st)}
+.tl-dot.ci {background:var(--ci)}
+.tl-dot.gray{background:var(--sch)}
+.tl-line{flex:1;width:2px;background:var(--sch);margin-top:4px}
+.tl-body{padding-bottom:20px;flex:1}
+.tl-time{font-size:11px;font-weight:700;color:var(--ov);margin-bottom:2px;letter-spacing:.5px}
+.tl-title{font-family:'Google Sans',sans-serif;font-size:14px;font-weight:600;color:var(--os)}
+.tl-sub{font-size:12px;color:var(--ov);margin-top:2px}
+
+/* SECTION DIVIDER */
+.sec-div{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  color:var(--ov);margin:20px 0 12px;display:flex;align-items:center;gap:10px}
+.sec-div::after{content:'';flex:1;height:1px;background:var(--sch)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eye">Universidad del Valle de Puebla · Taller Presencial</div>
+  <div class="hero-title">
+    ACP
+    <span>Autonomía · Carácter · Propósito</span>
+  </div>
+  <div class="hero-sub">Filosofía práctica para docentes y coordinadores · 5 horas</div>
+</div>
+
+<!-- NAV -->
+<div class="modulos-nav">
+  <button class="mnav-btn active-ind" onclick="showSection('m1', this)">M1 · Autonomía</button>
+  <button class="mnav-btn" onclick="showSection('m2', this)">M2 · Carácter</button>
+  <button class="mnav-btn" onclick="showSection('m3', this)">M3 · Propósito</button>
+  <button class="mnav-btn" onclick="showSection('m4', this)">Cierre</button>
+  <button class="mnav-btn" onclick="showSection('agenda', this)">Agenda</button>
+</div>
+
+<!-- ══════════════ MÓDULO 1 ══════════════ -->
+<div id="m1" class="section active">
+
+  <div class="mod-header ind">
+    <div class="mod-eye">Módulo 1 · 90 minutos</div>
+    <div class="mod-title">Autonomía</div>
+    <div class="mod-sub">Epicteto y la dicotomía del control. Lo que depende de ti y lo que no.</div>
+    <div class="mod-meta">
+      <span class="mod-chip">Epicteto</span>
+      <span class="mod-chip">Prohaíresis</span>
+      <span class="mod-chip">Dicotomía del control</span>
+    </div>
+  </div>
+
+  <div class="sec-div">Filósofo</div>
+
+  <div class="filos-card">
+    <div class="filos-initial fi-ind">E</div>
+    <div class="filos-body">
+      <div class="filos-name">Epicteto</div>
+      <div class="filos-obra">Enchiridión, siglo I d.C.</div>
+      <div class="filos-cita ind">«De las cosas que existen, algunas dependen de nosotros y otras no. De nosotros dependen la opinión, el impulso, el deseo, la aversión.»</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Actividad presencial</div>
+
+  <div class="act-card ind">
+    <div class="act-header">
+      <span class="act-badge ind">En parejas</span>
+      <span class="act-time">⏱ 15 min</span>
+    </div>
+    <div class="act-title">El juicio sumario</div>
+    <div class="act-desc">Cada persona escribe una cosa que sí dependía de ella y no hizo bien — y una sobre la que no tenía control y gastó energía. Sin consejos. Solo escuchar.</div>
+  </div>
+
+  <div class="sec-div">App del módulo</div>
+
+  <a class="app-cta ind" href="app_01_dicotomia.html">
+    <div class="cta-eye">App 1 · Individual en celular</div>
+    <div class="cta-title">Dicotomía del Control</div>
+    <div class="cta-desc">Clasifica 20 acciones de tu semana y descubre cuánta energía va a donde no tienes control real.</div>
+    <div class="cta-row">
+      <span class="cta-time">⏱ 12 minutos</span>
+      <span class="cta-arrow">→</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- ══════════════ MÓDULO 2 ══════════════ -->
+<div id="m2" class="section">
+
+  <div class="mod-header em">
+    <div class="mod-eye">Módulo 2 · 85 minutos</div>
+    <div class="mod-title">Carácter</div>
+    <div class="mod-sub">Aristóteles y la virtud como hábito. No somos buenos por saberlo — somos buenos por practicarlo.</div>
+    <div class="mod-meta">
+      <span class="mod-chip">Aristóteles</span>
+      <span class="mod-chip">Hexis</span>
+      <span class="mod-chip">Phronesis</span>
+      <span class="mod-chip">Justo medio</span>
+    </div>
+  </div>
+
+  <div class="sec-div">Filósofo</div>
+
+  <div class="filos-card">
+    <div class="filos-initial fi-em">A</div>
+    <div class="filos-body">
+      <div class="filos-name">Aristóteles</div>
+      <div class="filos-obra">Ética a Nicómaco, siglo IV a.C.</div>
+      <div class="filos-cita em">«No somos buenos ni malos por naturaleza. Llegamos a serlo por el hábito. La virtud no se enseña: se practica.»</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Actividades presenciales</div>
+
+  <div class="act-card em">
+    <div class="act-header">
+      <span class="act-badge em">Grupos de 4</span>
+      <span class="act-time">⏱ 20 min</span>
+    </div>
+    <div class="act-title">El espejo del coordinador</div>
+    <div class="act-desc">Completa: «En mi trabajo, tengo el hábito de ___ cuando ___ pasa. Y ese hábito genera ___». Ejemplo real, no inventado.</div>
+  </div>
+
+  <div class="act-card em">
+    <div class="act-header">
+      <span class="act-badge em">Grupal</span>
+      <span class="act-time">⏱ 10 min</span>
+    </div>
+    <div class="act-title">Votación anónima</div>
+    <div class="act-desc">6 afirmaciones incómodas proyectadas en pantalla. Voto a mano alzada. Sin debate. Solo ver los números.</div>
+  </div>
+
+  <div class="sec-div">App del módulo</div>
+
+  <a class="app-cta em" href="app_02_justo_medio.html">
+    <div class="cta-eye">App 2 · Individual en celular</div>
+    <div class="cta-title">Constructor del Justo Medio</div>
+    <div class="cta-desc">Cinco sliders de virtud docente, perfil de radar aristotélico y un dilema real de phronesis.</div>
+    <div class="cta-row">
+      <span class="cta-time">⏱ 12 minutos</span>
+      <span class="cta-arrow">→</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- ══════════════ MÓDULO 3 ══════════════ -->
+<div id="m3" class="section">
+
+  <div class="mod-header st">
+    <div class="mod-eye">Módulo 3 · 75 minutos</div>
+    <div class="mod-title">Propósito</div>
+    <div class="mod-sub">Frankl y Camus. El sentido no se encuentra — se construye. Y se prueba cuando tienes que defenderlo en voz alta.</div>
+    <div class="mod-meta">
+      <span class="mod-chip">Viktor Frankl</span>
+      <span class="mod-chip">Albert Camus</span>
+      <span class="mod-chip">Logoterapia</span>
+      <span class="mod-chip">El absurdo</span>
+    </div>
+  </div>
+
+  <div class="sec-div">Filósofos</div>
+
+  <div class="filos-card">
+    <div class="filos-initial fi-st">F</div>
+    <div class="filos-body">
+      <div class="filos-name">Viktor Frankl</div>
+      <div class="filos-obra">El hombre en busca de sentido, 1946</div>
+      <div class="filos-cita st">«Al hombre se le puede arrebatar todo salvo una cosa: la última de las libertades humanas, la elección de la propia actitud ante cualquier tipo de circunstancias.»</div>
+    </div>
+  </div>
+
+  <div class="filos-card">
+    <div class="filos-initial fi-ca">C</div>
+    <div class="filos-body">
+      <div class="filos-name">Albert Camus</div>
+      <div class="filos-obra">El mito de Sísifo, 1942</div>
+      <div class="filos-cita ca">«La lucha misma hacia las cimas basta para llenar un corazón humano. Hay que imaginar a Sísifo feliz.»</div>
+    </div>
+  </div>
+
+  <div class="sec-div">Actividades presenciales</div>
+
+  <div class="act-card st">
+    <div class="act-header">
+      <span class="act-badge st">Individual + parejas</span>
+      <span class="act-time">⏱ 20 min</span>
+    </div>
+    <div class="act-title">La carta que no enviarás</div>
+    <div class="act-desc">Escribe a un alumno real, con nombre, de los últimos 3 años. ¿Qué cambió en él o ella por algo que tú hiciste? No se lee en voz alta.</div>
+  </div>
+
+  <div class="act-card st">
+    <div class="act-header">
+      <span class="act-badge st">Voluntario al frente</span>
+      <span class="act-time">⏱ 15 min</span>
+    </div>
+    <div class="act-title">El coordinador en el banquillo</div>
+    <div class="act-desc">Un coordinador al frente. El grupo le pregunta: ¿para qué existes tú en esta institución que un sistema automatizado no podría hacer?</div>
+  </div>
+
+  <div class="sec-div">App del módulo</div>
+
+  <a class="app-cta st" href="app_03_frankl.html">
+    <div class="cta-eye">App 3 · Individual en celular</div>
+    <div class="cta-title">Las Tres Preguntas de Frankl</div>
+    <div class="cta-desc">Las tres fuentes de sentido, seis proposiciones filosóficas V/F, el síndrome de Sísifo y tu mapa de sentido personal.</div>
+    <div class="cta-row">
+      <span class="cta-time">⏱ 10 minutos</span>
+      <span class="cta-arrow">→</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- ══════════════ CIERRE ══════════════ -->
+<div id="m4" class="section">
+
+  <div class="mod-header ci">
+    <div class="mod-eye">Cierre integrador · 30 minutos</div>
+    <div class="mod-title">Tres frases, un testigo</div>
+    <div class="mod-sub">Los tres filósofos del día juntos en un solo compromiso. Firmado. Con testigo. Para una semana.</div>
+    <div class="mod-meta">
+      <span class="mod-chip">Epicteto</span>
+      <span class="mod-chip">Aristóteles</span>
+      <span class="mod-chip">Frankl</span>
+    </div>
+  </div>
+
+  <div class="act-card ci">
+    <div class="act-header">
+      <span class="act-badge ci">Individual</span>
+      <span class="act-time">⏱ 15 min</span>
+    </div>
+    <div class="act-title">Actividad · Tres frases, un testigo</div>
+    <div class="act-desc">Completa las tres frases en la tarjeta impresa, fírmala y dásela a la persona de al lado. Esa persona te manda foto en una semana por WhatsApp.</div>
+  </div>
+
+  <div class="sec-div">App del cierre</div>
+
+  <a class="app-cta ci" href="app_04_carta.html">
+    <div class="cta-eye">App 4 · Individual en celular</div>
+    <div class="cta-title">Carta de Compromiso</div>
+    <div class="cta-desc">Tres frases integradoras con los tres filósofos del día. Un testigo. Una tarjeta para fotografiar o imprimir.</div>
+    <div class="cta-row">
+      <span class="cta-time">⏱ 10 minutos</span>
+      <span class="cta-arrow">→</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- ══════════════ AGENDA ══════════════ -->
+<div id="agenda" class="section">
+
+  <div style="font-family:'Google Sans Display',sans-serif;font-size:24px;font-weight:700;margin-bottom:6px">Agenda del día</div>
+  <div style="font-size:14px;color:var(--ov);margin-bottom:24px">Taller presencial · 5 horas</div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot gray"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">09:00</div>
+        <div class="tl-title">Apertura e introducción</div>
+        <div class="tl-sub">20 min · ¿Qué es filosofía práctica?</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot ind"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">09:20</div>
+        <div class="tl-title" style="color:var(--ind)">Módulo 1 · Autonomía</div>
+        <div class="tl-sub">90 min · Epicteto · Lectura · El juicio sumario · App 1 · Plenaria</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot gray"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">10:50</div>
+        <div class="tl-title">Descanso</div>
+        <div class="tl-sub">15 min</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot em"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">11:05</div>
+        <div class="tl-title" style="color:var(--em)">Módulo 2 · Carácter</div>
+        <div class="tl-sub">85 min · Aristóteles · Lectura · El espejo · Votación · App 2 · Plenaria</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot gray"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">12:30</div>
+        <div class="tl-title">Descanso</div>
+        <div class="tl-sub">15 min</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot st"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">12:45</div>
+        <div class="tl-title" style="color:var(--st)">Módulo 3 · Propósito</div>
+        <div class="tl-sub">75 min · Frankl + Camus · Lectura · La carta · El banquillo · App 3 · Plenaria</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot ci"></div><div class="tl-line"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">14:00</div>
+        <div class="tl-title" style="color:var(--ci)">Cierre integrador</div>
+        <div class="tl-sub">30 min · Tres frases · Un testigo · App 4 · Compromiso</div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot gray"></div></div>
+      <div class="tl-body">
+        <div class="tl-time">14:30</div>
+        <div class="tl-title">Fin del taller</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="background:#fff;border-radius:16px;padding:18px 16px;border:1.5px solid var(--sch)">
+    <div style="font-family:'Google Sans',sans-serif;font-size:14px;font-weight:700;margin-bottom:10px;color:var(--os)">Las cuatro apps</div>
+    <a href="app_01_dicotomia.html" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sch);text-decoration:none">
+      <span style="width:10px;height:10px;border-radius:50%;background:var(--ind);flex-shrink:0"></span>
+      <span style="font-size:14px;color:var(--os)">App 1 · Dicotomía del Control</span>
+      <span style="margin-left:auto;font-size:13px;color:var(--ov)">12 min →</span>
+    </a>
+    <a href="app_02_justo_medio.html" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sch);text-decoration:none">
+      <span style="width:10px;height:10px;border-radius:50%;background:var(--em);flex-shrink:0"></span>
+      <span style="font-size:14px;color:var(--os)">App 2 · Constructor del Justo Medio</span>
+      <span style="margin-left:auto;font-size:13px;color:var(--ov)">12 min →</span>
+    </a>
+    <a href="app_03_frankl.html" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sch);text-decoration:none">
+      <span style="width:10px;height:10px;border-radius:50%;background:var(--st);flex-shrink:0"></span>
+      <span style="font-size:14px;color:var(--os)">App 3 · Las Tres Preguntas de Frankl</span>
+      <span style="margin-left:auto;font-size:13px;color:var(--ov)">10 min →</span>
+    </a>
+    <a href="app_04_carta.html" style="display:flex;align-items:center;gap:10px;padding:10px 0;text-decoration:none">
+      <span style="width:10px;height:10px;border-radius:50%;background:var(--ci);flex-shrink:0"></span>
+      <span style="font-size:14px;color:var(--os)">App 4 · Carta de Compromiso</span>
+      <span style="margin-left:auto;font-size:13px;color:var(--ov)">10 min →</span>
+    </a>
+  </div>
+
+</div>
+
+<script>
+const COLORS = { m1:'ind', m2:'em', m3:'st', m4:'ci', agenda:null };
+
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.mnav-btn').forEach(b => {
+    b.className = 'mnav-btn';
+  });
+  const col = COLORS[id];
+  if (col) btn.classList.add('active-' + col);
+  else btn.style.borderColor = '#3c4db7', btn.style.color = '#3c4db7';
+
+  window.scrollTo({top: document.querySelector('.modulos-nav').offsetTop - 1, behavior:'smooth'});
+}
+</script>
+</body>
+</html>

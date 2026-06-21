@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Carta de Compromiso · ACP</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ind: #3c4db7;  --indc: #dde1ff;
+  --em:  #059669;  --emc:  #d1fae5;
+  --st:  #2563eb;  --stc:  #dbeafe;
+  --p:   #1a1b26;
+  --ov:  #44465a;
+  --sf:  #fafaff;
+  --sc:  #f0f0fa;
+  --sch: #e4e4f0;
+  --ol:  #c5c6d8;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Roboto',sans-serif;background:var(--sf);color:var(--p);min-height:100vh}
+
+.screen{display:none}
+.screen.active{display:block}
+
+/* WELCOME */
+#sw{min-height:100vh;display:none;flex-direction:column;justify-content:center;
+  align-items:center;padding:40px 24px;text-align:center;color:#fff;
+  background:linear-gradient(160deg,#1a1b26 0%,#3c4db7 50%,#059669 100%)}
+#sw.active{display:flex}
+.w-eye{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:14px}
+.w-title{font-family:'Google Sans Display',sans-serif;font-size:36px;font-weight:700;line-height:1.15;margin-bottom:16px}
+.w-sub{font-size:15px;opacity:.8;line-height:1.65;max-width:310px;margin:0 auto 36px}
+.w-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:32px}
+.w-tag{padding:5px 14px;border-radius:99px;font-size:12px;font-weight:600;opacity:.85}
+.w-tag.ind{background:var(--indc);color:var(--ind)}
+.w-tag.em{background:var(--emc);color:var(--em)}
+.w-tag.st{background:var(--stc);color:var(--st)}
+
+/* TOP BAR */
+.tbar{color:#fff;padding:16px 20px 14px;position:sticky;top:0;z-index:10}
+.tbar.step1{background:var(--ind)}
+.tbar.step2{background:var(--em)}
+.tbar.step3{background:var(--st)}
+.tbar.final{background:linear-gradient(90deg,var(--ind),var(--st))}
+.tbar-eye{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.tbar-title{font-family:'Google Sans Display',sans-serif;font-size:20px;font-weight:700}
+.prog-wrap{margin-top:10px;background:rgba(255,255,255,.25);border-radius:99px;height:4px;overflow:hidden}
+.prog-fill{height:100%;background:#fff;border-radius:99px;transition:width .4s}
+
+/* CONTENT */
+.cnt{padding:24px 20px 48px}
+.s-num{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.s-num.ind{color:var(--ind)}
+.s-num.em{color:var(--em)}
+.s-num.st{color:var(--st)}
+.s-title{font-family:'Google Sans Display',sans-serif;font-size:26px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.s-sub{font-size:15px;color:var(--ov);line-height:1.55;margin-bottom:20px}
+
+/* MÓDULO BADGE */
+.mod-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;
+  margin-bottom:20px;font-family:'Google Sans',sans-serif;font-size:13px;font-weight:700}
+.mod-badge.ind{background:var(--indc);color:var(--ind)}
+.mod-badge.em{background:var(--emc);color:var(--em)}
+.mod-badge.st{background:var(--stc);color:var(--st)}
+.mod-dot{width:8px;height:8px;border-radius:50%}
+.mod-badge.ind .mod-dot{background:var(--ind)}
+.mod-badge.em  .mod-dot{background:var(--em)}
+.mod-badge.st  .mod-dot{background:var(--st)}
+
+/* FRASE CARDS */
+.frase-card{background:#fff;border-radius:16px;padding:20px 18px;margin-bottom:14px;
+  border:2px solid var(--ol);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.frase-stem{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:600;
+  line-height:1.4;margin-bottom:12px}
+.frase-card.ind .frase-stem{color:var(--ind)}
+.frase-card.em  .frase-stem{color:var(--em)}
+.frase-card.st  .frase-stem{color:var(--st)}
+.frase-card.ind{border-color:#c5cbf5}
+.frase-card.em {border-color:#a7f3d0}
+.frase-card.st {border-color:#bfdbfe}
+textarea{width:100%;border:2px solid var(--sch);border-radius:10px;padding:12px 14px;
+  font-family:'Roboto',sans-serif;font-size:15px;color:var(--p);background:var(--sf);
+  resize:none;outline:none;transition:border-color .2s;line-height:1.55}
+.frase-card.ind textarea:focus{border-color:var(--ind)}
+.frase-card.em  textarea:focus{border-color:var(--em)}
+.frase-card.st  textarea:focus{border-color:var(--st)}
+.char-c{font-size:11px;color:var(--ov);text-align:right;margin-top:3px}
+.frase-hint{font-size:12px;color:var(--ov);font-style:italic;margin-bottom:8px;
+  padding:8px 10px;border-radius:8px;background:var(--sc)}
+
+/* TESTIGO */
+.testigo-wrap{background:#fff;border-radius:16px;padding:20px 18px;margin-bottom:20px;
+  border:2px solid var(--ol)}
+.testigo-label{font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;
+  color:var(--p);margin-bottom:6px}
+.testigo-sub{font-size:13px;color:var(--ov);margin-bottom:12px;line-height:1.4}
+.testigo-input{width:100%;border:2px solid var(--sch);border-radius:10px;padding:14px 16px;
+  font-family:'Google Sans',sans-serif;font-size:17px;font-weight:600;color:var(--p);
+  background:var(--sf);outline:none;transition:border-color .2s}
+.testigo-input:focus{border-color:#3c4db7}
+.testigo-input::placeholder{font-weight:400;color:#aaa}
+
+/* PREVIEW */
+.prev-section{background:var(--sc);border-radius:14px;padding:16px;margin-bottom:16px;border-left:3px solid var(--ol)}
+.prev-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ov);margin-bottom:6px}
+.prev-val{font-size:14px;color:var(--p);line-height:1.5}
+.prev-val.ind{color:var(--ind);font-weight:500}
+.prev-val.em {color:var(--em);font-weight:500}
+.prev-val.st {color:var(--st);font-weight:500}
+.prev-empty{color:#bbb;font-style:italic}
+
+/* CARTA FINAL */
+.carta-outer{border-radius:24px;overflow:hidden;margin-bottom:20px;
+  box-shadow:0 6px 24px rgba(60,77,183,.2)}
+.carta-header{padding:28px 24px 20px;background:linear-gradient(135deg,#1a1b26 0%,#3c4db7 60%,#059669 100%);color:#fff}
+.carta-h-logo{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.6;margin-bottom:12px}
+.carta-h-title{font-family:'Google Sans Display',sans-serif;font-size:24px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.carta-h-sub{font-size:13px;opacity:.75}
+.carta-body{background:#fff;padding:20px 24px}
+.carta-item{margin-bottom:18px}
+.carta-item-label{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px}
+.carta-item-label.ind{color:var(--ind)}
+.carta-item-label.em {color:var(--em)}
+.carta-item-label.st {color:var(--st)}
+.carta-item-val{font-family:'Google Sans',sans-serif;font-size:15px;line-height:1.55;
+  padding:10px 14px;border-radius:10px}
+.carta-item-val.ind{background:var(--indc);color:#1e1e50}
+.carta-item-val.em {background:var(--emc);color:#064e3b}
+.carta-item-val.st {background:var(--stc);color:#1e3a8a}
+.carta-divider{border:none;border-top:1px solid var(--sch);margin:16px 0}
+.carta-testigo-row{display:flex;align-items:center;gap:12px;padding:14px;
+  background:var(--sc);border-radius:12px;margin-bottom:16px}
+.carta-testigo-icon{font-size:28px}
+.carta-testigo-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ov);margin-bottom:2px}
+.carta-testigo-name{font-family:'Google Sans',sans-serif;font-size:17px;font-weight:700;color:var(--p)}
+.carta-footer{background:var(--sc);padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.carta-footer-date{font-size:12px;color:var(--ov)}
+.carta-footer-brand{font-size:12px;font-weight:700;color:var(--ind);opacity:.7}
+
+/* PROGRESO VISUAL */
+.prog-steps{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+.prog-step{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:13px;font-weight:700;border:2px solid var(--ol)}
+.prog-step.done-ind{background:var(--ind);color:#fff;border-color:var(--ind)}
+.prog-step.done-em {background:var(--em);color:#fff;border-color:var(--em)}
+.prog-step.done-st {background:var(--st);color:#fff;border-color:var(--st)}
+.prog-step.active-ind{border-color:var(--ind);color:var(--ind);background:var(--indc)}
+.prog-step.active-em {border-color:var(--em);color:var(--em);background:var(--emc)}
+.prog-step.active-st {border-color:var(--st);color:var(--st);background:var(--stc)}
+.prog-step-line{width:24px;height:2px;background:var(--ol);border-radius:99px;align-self:center}
+.prog-step-line.done{background:var(--ind)}
+
+/* BUTTONS */
+.btn{display:block;width:100%;padding:16px;border:none;border-radius:99px;
+  font-family:'Google Sans',sans-serif;font-size:16px;font-weight:700;
+  cursor:pointer;transition:transform .1s,opacity .2s;text-align:center;margin-top:10px}
+.btn:active{transform:scale(.98)}
+.btn-ind{background:var(--ind);color:#fff;box-shadow:0 2px 8px rgba(60,77,183,.3)}
+.btn-em {background:var(--em);color:#fff;box-shadow:0 2px 8px rgba(5,150,105,.3)}
+.btn-st {background:var(--st);color:#fff;box-shadow:0 2px 8px rgba(37,99,235,.3)}
+.btn-grad{background:linear-gradient(90deg,var(--ind),var(--st));color:#fff;
+  box-shadow:0 2px 12px rgba(60,77,183,.35)}
+.btn-g{background:var(--sch);color:var(--ov);margin-top:8px}
+.btn:disabled{opacity:.4;pointer-events:none}
+.div{border:none;border-top:1px solid var(--sch);margin:20px 0}
+
+@media print{
+  .tbar,.btn,.s-num,.s-title,.s-sub{display:none!important}
+  .cnt{padding:0!important}
+  .carta-outer{box-shadow:none!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="sw" class="screen active">
+  <div class="w-eye">ACP · Cierre Integrador</div>
+  <div class="w-title">Tu carta de compromiso</div>
+  <div class="w-sub">Tres frases. Un testigo. Los tres filósofos del día juntos en un solo artefacto que te llevas.</div>
+  <div class="w-tags">
+    <span class="w-tag ind">Epicteto · Autonomía</span>
+    <span class="w-tag em">Aristóteles · Carácter</span>
+    <span class="w-tag st">Frankl · Propósito</span>
+  </div>
+  <button class="btn" style="background:#fff;color:#3c4db7;font-size:17px;padding:18px;width:100%;max-width:320px" onclick="go('s1')">Comenzar →</button>
+</div>
+
+<!-- PANTALLA 1: EPICTETO -->
+<div id="s1" class="screen">
+  <div class="tbar step1">
+    <div class="tbar-eye">Frase 1 de 3 · Autonomía</div>
+    <div class="tbar-title">Lo que vas a soltar</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:33%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="prog-steps">
+      <div class="prog-step active-ind">1</div>
+      <div class="prog-step-line"></div>
+      <div class="prog-step">2</div>
+      <div class="prog-step-line"></div>
+      <div class="prog-step">3</div>
+    </div>
+
+    <div class="mod-badge ind"><div class="mod-dot"></div>Epicteto · Dicotomía del control</div>
+    <div class="s-title">Esta semana voy a dejar de controlar…</div>
+    <div class="s-sub">Algo concreto de tu semana que pusiste en «no depende de mí» o «zona gris» en la App 1.</div>
+
+    <div class="frase-card ind">
+      <div class="frase-hint">No la respuesta ideal — la real. ¿Qué situación te quitó energía esta semana sin que pudieras cambiarla?</div>
+      <div class="frase-stem">Esta semana voy a dejar de controlar…</div>
+      <textarea id="tx1" rows="3" maxlength="220"
+        placeholder="ej. los comentarios del grupo de WhatsApp de padres sobre mi metodología. No puedo cambiar lo que piensan, solo cómo respondo."
+        oninput="upd1()"></textarea>
+      <div class="char-c"><span id="c1">0</span>/220</div>
+    </div>
+
+    <button class="btn btn-ind" id="btn1" onclick="go('s2')" disabled>Siguiente → Aristóteles</button>
+  </div>
+</div>
+
+<!-- PANTALLA 2: ARISTÓTELES -->
+<div id="s2" class="screen">
+  <div class="tbar step2">
+    <div class="tbar-eye">Frase 2 de 3 · Carácter</div>
+    <div class="tbar-title">El hábito que nombras</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:66%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="prog-steps">
+      <div class="prog-step done-ind">✓</div>
+      <div class="prog-step-line done"></div>
+      <div class="prog-step active-em">2</div>
+      <div class="prog-step-line"></div>
+      <div class="prog-step">3</div>
+    </div>
+
+    <div class="mod-badge em"><div class="mod-dot"></div>Aristóteles · Hexis y hábito</div>
+    <div class="s-title">El hábito que voy a nombrar en voz alta es…</div>
+    <div class="s-sub">No el hábito que quieres tener — el que ya tienes y necesitas reconocer primero para cambiarlo.</div>
+
+    <div class="frase-card em">
+      <div class="frase-hint">Aristóteles dijo que el primer paso para cambiar un hábito es verlo. ¿Cuál identificaste hoy que no habías nombrado antes?</div>
+      <div class="frase-stem">El hábito que voy a nombrar en voz alta es…</div>
+      <textarea id="tx2" rows="3" maxlength="220"
+        placeholder="ej. que cuando un alumno me interrumpe, cierro la conversación rápido para no perder el hilo — y eso le dice que no me importa lo que dice."
+        oninput="upd2()"></textarea>
+      <div class="char-c"><span id="c2">0</span>/220</div>
+    </div>
+
+    <button class="btn btn-em" id="btn2" onclick="go('s3')" disabled>Siguiente → Frankl</button>
+    <button class="btn btn-g" onclick="go('s1')">← Editar frase 1</button>
+  </div>
+</div>
+
+<!-- PANTALLA 3: FRANKL + TESTIGO -->
+<div id="s3" class="screen">
+  <div class="tbar step3">
+    <div class="tbar-eye">Frase 3 de 3 · Propósito</div>
+    <div class="tbar-title">Lo que no es negociable</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:90%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="prog-steps">
+      <div class="prog-step done-ind">✓</div>
+      <div class="prog-step-line done"></div>
+      <div class="prog-step done-em">✓</div>
+      <div class="prog-step-line done" style="background:var(--em)"></div>
+      <div class="prog-step active-st">3</div>
+    </div>
+
+    <div class="mod-badge st"><div class="mod-dot"></div>Frankl · Voluntad de sentido</div>
+    <div class="s-title">Lo que da sentido a mi trabajo y no es negociable es…</div>
+    <div class="s-sub">No la respuesta de entrevista. La que aparece un viernes difícil cuando nadie te ve.</div>
+
+    <div class="frase-card st">
+      <div class="frase-hint">Frankl dijo que quien tiene un «para qué» puede soportar cualquier «cómo». ¿Cuál es tu para qué real?</div>
+      <div class="frase-stem">Lo que da sentido a mi trabajo y no es negociable es…</div>
+      <textarea id="tx3" rows="3" maxlength="220"
+        placeholder="ej. que haya al menos un alumno por generación que salga con la capacidad de pensar críticamente y eso no lo puede hacer ningún sistema sin un docente real."
+        oninput="upd3()"></textarea>
+      <div class="char-c"><span id="c3">0</span>/220</div>
+    </div>
+
+    <hr class="div">
+
+    <div class="testigo-wrap">
+      <div class="testigo-label">Elige a tu testigo</div>
+      <div class="testigo-sub">Escribe el nombre de un colega que está en esta sala. Esa persona guardará tu carta y te enviará una foto en una semana.</div>
+      <input type="text" class="testigo-input" id="tx-testigo" maxlength="60"
+        placeholder="Nombre del testigo…" oninput="upd3()">
+    </div>
+
+    <button class="btn btn-st" id="btn3" onclick="go('s4')" disabled>Generar mi carta →</button>
+    <button class="btn btn-g" onclick="go('s2')">← Editar frase 2</button>
+  </div>
+</div>
+
+<!-- PANTALLA 4: CARTA FINAL -->
+<div id="s4" class="screen">
+  <div class="tbar final">
+    <div class="tbar-eye">ACP · Cierre Integrador</div>
+    <div class="tbar-title">Tu carta de compromiso</div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:100%"></div></div>
+  </div>
+  <div class="cnt">
+    <div class="s-sub" style="margin-bottom:16px">Entrégala a tu testigo o toma una foto. Él o ella te la manda en una semana.</div>
+
+    <div class="carta-outer" id="carta-final">
+
+      <div class="carta-header">
+        <div class="carta-h-logo">ACP · Autonomía, Carácter y Propósito</div>
+        <div class="carta-h-title">Carta de Compromiso Filosófico</div>
+        <div class="carta-h-sub" id="ch-fecha">—</div>
+      </div>
+
+      <div class="carta-body">
+
+        <div class="carta-item">
+          <div class="carta-item-label ind">Epicteto · Autonomía · Lo que suelto</div>
+          <div class="carta-item-val ind" id="cv1">—</div>
+        </div>
+
+        <div class="carta-item">
+          <div class="carta-item-label em">Aristóteles · Carácter · El hábito que nombro</div>
+          <div class="carta-item-val em" id="cv2">—</div>
+        </div>
+
+        <div class="carta-item">
+          <div class="carta-item-label st">Frankl · Propósito · Lo que no es negociable</div>
+          <div class="carta-item-val st" id="cv3">—</div>
+        </div>
+
+        <div class="carta-divider"></div>
+
+        <div class="carta-testigo-row">
+          <div class="carta-testigo-icon">🤝</div>
+          <div>
+            <div class="carta-testigo-label">Mi testigo</div>
+            <div class="carta-testigo-name" id="cv-testigo">—</div>
+          </div>
+        </div>
+
+        <div style="font-size:13px;color:var(--ov);line-height:1.5;padding:10px 12px;
+          background:var(--sc);border-radius:10px;border-left:3px solid var(--ol)">
+          Esta persona guardará esta carta y me enviará una foto en una semana como recordatorio de que el compromiso existió.
+        </div>
+
+      </div>
+
+      <div class="carta-footer">
+        <div class="carta-footer-date" id="cf-fecha2">—</div>
+        <div class="carta-footer-brand">ACP · UVP</div>
+      </div>
+
+    </div>
+
+    <button class="btn btn-grad" onclick="window.print()">Imprimir / guardar PDF</button>
+    <button class="btn btn-g" onclick="resetAll()">Nueva sesión</button>
+  </div>
+</div>
+
+<script>
+function upd1() {
+  const v = document.getElementById('tx1').value.trim();
+  document.getElementById('c1').textContent = v.length;
+  document.getElementById('btn1').disabled = v.length < 15;
+}
+function upd2() {
+  const v = document.getElementById('tx2').value.trim();
+  document.getElementById('c2').textContent = v.length;
+  document.getElementById('btn2').disabled = v.length < 15;
+}
+function upd3() {
+  const v3 = document.getElementById('tx3').value.trim();
+  const vt = document.getElementById('tx-testigo').value.trim();
+  document.getElementById('c3').textContent = v3.length;
+  document.getElementById('btn3').disabled = v3.length < 15 || vt.length < 3;
+}
+
+function buildCarta() {
+  const v1 = document.getElementById('tx1').value.trim();
+  const v2 = document.getElementById('tx2').value.trim();
+  const v3 = document.getElementById('tx3').value.trim();
+  const vt = document.getElementById('tx-testigo').value.trim();
+  const now = new Date();
+  const fecha = now.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  document.getElementById('cv1').textContent = '«Esta semana voy a dejar de controlar ' + v1 + '»';
+  document.getElementById('cv2').textContent = '«El hábito que voy a nombrar en voz alta es ' + v2 + '»';
+  document.getElementById('cv3').textContent = '«Lo que da sentido a mi trabajo y no es negociable es ' + v3 + '»';
+  document.getElementById('cv-testigo').textContent = vt;
+  document.getElementById('ch-fecha').textContent = 'Firmada el ' + fecha;
+  document.getElementById('cf-fecha2').textContent = 'Taller presencial ACP · ' + now.toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+}
+
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (id === 's4') buildCarta();
+}
+
+function resetAll() {
+  ['tx1','tx2','tx3'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('tx-testigo').value = '';
+  go('sw');
+}
+</script>
+</body>
+</html>
